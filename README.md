@@ -1,5 +1,5 @@
 
-> **Version française / French version** : [README.md](README.md)
+> **Version anglaise / English version** : [README.en.md](README.en.md)
 
 > **Dépôt public** : https://github.com/Endymi0n74/TwouichDroid — release [`v31.7.0`](https://github.com/Endymi0n74/TwouichDroid/releases/tag/v31.7.0)
 > (APK `twouichdroid-31.7.0-lurk-1.15.0.apk` + `SHA256SUMS.txt`). Installation : `adb install -r twouichdroid-31.7.0-lurk-1.15.0.apk`.
