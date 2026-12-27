@@ -1,5 +1,11 @@
 # TwouichDroid 31.7.0 (ex-« PurpleTV 31.7.0 ») — Twitch 31.7.0 patché (Lurk 1.15.0)
 
+> **Dépôt public** : https://github.com/Endymi0n74/TwouichDroid — release [`v31.7.0`](https://github.com/Endymi0n74/TwouichDroid/releases/tag/v31.7.0)
+> (APK `twouichdroid-31.7.0-lurk-1.15.0.apk` + `SHA256SUMS.txt`). Installation : `adb install -r twouichdroid-31.7.0-lurk-1.15.0.apk`.
+> Projet indépendant, sans affiliation avec Twitch Interactive, Inc. : APK Twitch 31.7.0 re-signé, patches Lurk 1.15.0
+> (`jordanwoodson/lurk-morphe-patches`, GPLv3) et correctifs dex décrits ci-dessous. La clé de signature
+> (`morphe.keystore`) n'est pas publiée : ne pas la diffuser.
+
 « TwouichDroid 31.7.0 » = **Twitch 31.7.0** (APK d'origine `tv.twitch.android.app`, versionCode 3107006, arm64-v8a)
 re-signé après application de **51 patches** du bundle **lurk-morphe-patches 1.15.0** (dernière version qui cible
 Twitch 31.7.0) avec **Morphe Desktop 2.8.0** — dont **« Change app name »** (nom affiché **TwouichDroid**) et
@@ -267,8 +273,9 @@ pour TwouichDroid, mêmes écrans, états par défaut détaillés dans la sectio
 | VOD skip interval (Player gestures) | -10 s / +30 s | intervalle des boutons rewind/forward VOD, double-tap, gestes luminosité/volume en paysage |
 | 7TV + BetterTTV + FrankerFaceZ emotes (Third-party emotes) | OFF au départ, passés à ON dans l'app (à refaire après chaque `pm clear`, voir « Non testé / limites ») | émotes tierces dans le chat ; l'écran Lurk settings a une recherche (taper « 7TV », « BetterTTV », « FrankerFaceZ ») |
 
-Lurk 1.15.0 n'a pas de patch VODHunter : le déblocage des VOD réservées aux abonnés vient du correctif dex
-`TwitchVodUnlock` ajouté au build TwouichDroid du 27/12 20:33 (voir sa section dédiée).
+Lurk 1.15.0 n'a pas de patch VODHunter : le déblocage des VOD et highlights réservés aux abonnés vient du correctif dex
+`TwitchVodUnlock` (build TwouichDroid du 27/12 20:33, étendu aux highlights à 21:33 ; voir « VOD et highlights réservés
+aux abonnés »).
 
 Autres patches appliqués (49 au total pour l'ancien build, 0 échec — voir `patch-result.json` ; pour TwouichDroid :
 51 patches, + Change app name et Clone app, voir `patch-result-twouichdroid.json`) : Disable analytics, Block cookie notice,
@@ -354,8 +361,8 @@ video quality ; pour TwouichDroid, Change app name et Clone app sont appliqués.
   l'ouverture du live (vers 11:29) ; buffer relu à 11:30 (il ne remonte qu'à 11:29:15) : 0 occurrence
   (`preuves/logcat-11h27-11h29-correctif.txt`).
 - Non refait moi-même : la saisie des identifiants (session de l'utilisateur conservée) ; la connexion Amazon/Google.
-- **Déblocage des VOD réservées aux abonnés** (classes2.dex) : ajout de la classe `TwitchVodUnlock` et hook dans
-  `qso.b` (`fixes/patch_qso.py`) — voir « VOD réservées aux abonnés (correctif TwitchVodUnlock) ».
+- **Déblocage des VOD et highlights réservés aux abonnés** (classes2.dex) : ajout de la classe `TwitchVodUnlock` et hook
+  dans `qso.b` (`fixes/patch_qso.py`) — voir « VOD et highlights réservés aux abonnés (correctif TwitchVodUnlock, 27/12 20:33 ; highlights 21:33) ».
 
 ## Non testé / limites
 
@@ -432,7 +439,8 @@ BASE_APK=/chemin/twitch-31.7.0.apk ./build.sh
 ## Fichiers
 
 Dépôt GitHub : https://github.com/Endymi0n74/TwouichDroid (branche `master`), release `v31.7.0` :
-https://github.com/Endymi0n74/TwouichDroid/releases/tag/v31.7.0 (asset `twouichdroid-31.7.0-lurk-1.15.0.apk`).
+https://github.com/Endymi0n74/TwouichDroid/releases/tag/v31.7.0 (assets `twouichdroid-31.7.0-lurk-1.15.0.apk` et
+`SHA256SUMS.txt`, qui donne son SHA-256).
 Sont versionnés : scripts, correctifs, README, `preuves/`, options Morphe et bundle Lurk. Ne sont **pas** versionnés
 (`.gitignore`) : les deux APK `*.apk` (140 Mo chacun, trop gros pour Git ; seul l'APK TwouichDroid est joint à la
 release, l'ancien APK `twitch-31.7.0-lurk-1.15.0.apk` reste local) et `morphe.keystore` (clé de signature gardée locale :
