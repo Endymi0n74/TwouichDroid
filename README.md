@@ -181,8 +181,8 @@ Fichiers : `fixes/TwitchVodUnlock.java` (source), `fixes/TwitchVodUnlock.smali` 
 (hook), `fixes/apply-fixes.sh` (baksmali/smali de classes2.dex, copie du smali, réassemblage), `fixes/rebuild_apk.py`
 (remplace `classes2.dex`, `classes5.dex`, `classes7.dex` dans l'APK Morphe).
 
-Vérifié (27/12 20:33–20:34, 20:58–21:12, 21:34–21:42 et 22:20–22:26 ; builds `98995850…` pour les archives et `f5582d65…` pour les
-highlights et la non-régression, relances à froid ; une 1re version du correctif, même principe avec un journal plus
+Vérifié (27/12 20:33–20:34, 20:58–21:12, 21:34–21:42, 22:20–22:26 et 22:35–22:43 ; builds `98995850…` pour les archives et
+`f5582d65…` pour les highlights et la non-régression, relances à froid ; une 1re version du correctif, même principe avec un journal plus
 bavard, avait déjà joué la VOD kenbogard à 20:28–20:29) :
 
 - **kenbogard 2970076220** (archive ~7 h) se lit (2 captures à 20:33 et 20:34 avec images différentes + chat replay),
@@ -230,8 +230,20 @@ bavard, avait déjà joué la VOD kenbogard à 20:28–20:29) :
   avec chat replay, 295 kbit/s sur 15 s (`capture-twouichdroid-22h23-highlight-gotaga-audio-uniquement.png`), retour sur
   Auto = vidéo de nouveau affichée, mais la lecture repart vers 1:00 (voir « Sauts et qualité »)
   (`capture-twouichdroid-22h26-highlight-abonnes-gotaga-lecture.png`) ; 0 erreur, 0 erreur AmazonIVS sur les 4 relevés
-  (2672–3493 lignes ; `logcat-twouichdroid-22h20-22h26-highlight-gotaga.txt`) ; l'app est laissée sur ce highlight,
-  réglage Auto, en lecture (2:25 à 22:26:32) ;
+  (2672–3493 lignes ; `logcat-twouichdroid-22h20-22h26-highlight-gotaga.txt`) ; à 22:26:32 : 2:25, Auto, en lecture ;
+- **Reprise de lecture après fermeture de l'app (22:35–22:43, build `f5582d65…`)** : fermeture = `am force-stop
+  com.twouich.droid` (processus tué, pid vide, plus de session `media_session`) ; réouverture par l'icône du lanceur →
+  l'app revient sur l'accueil (onglet Live, `capture-twouichdroid-22h39-reouverture-app-accueil.png`), pas sur le
+  lecteur ; en rouvrant la même VOD (`twitch://video/v<id>`), la lecture reprend à la position mémorisée : archive
+  abonnée otplol_ 2962303269 fermée à 5 266 769 ms (1:27:46) → reprise à 5 256 001 ms (1:27:36, ~11 s plus tôt ;
+  `capture-twouichdroid-22h39-vod-abonnes-otplol-reprise.png`), puis la lecture avance normalement (+19 729 ms en
+  19,7 s) ; highlight abonné gotaga 2967676798 (R6, 2:20:09) fermé à 125 434 ms (2:05) → reprise vers 2:00 (121 758 ms
+  lus ~3 s après le début ; `…-22h43-highlight-gotaga-avant-fermeture.png`, `…-22h43-highlight-gotaga-apres-reouverture.png`,
+  mêmes messages du chat replay) ; **essai court** : le même highlight fermé à 0:37 (37 608 ms) est reparti de 0:00 à la
+  réouverture (position pas encore enregistrée ; `…-22h40-highlight-gotaga-avant-fermeture.png`) ; l'écart de quelques
+  secondes vient de la fermeture brutale (force-stop) : l'app n'a pas le temps d'enregistrer la position exacte ;
+  0 erreur, 0 erreur AmazonIVS sur les 5 relevés (1793–3994 lignes ; `logcat-twouichdroid-22h35-22h43-reprise-apres-fermeture.txt`) ;
+  état final à 22:45:06 : l'app est laissée sur le highlight gotaga 2967676798, réglage Auto, en lecture (3:34) ;
 - **VOD publique Mynthos 2970060393** : `subOnly=false` → chemin usher normal, lecture OK ;
 - **Non-régression sur le build `f5582d65…`** : archive abonné otplol_ 2962303269 → `…/720p60/index-dvr.m3u8`, lecture
   OK (+6 s en 6 s) ; VOD publique Mynthos 2970060393 → `subOnly=false`, lecture OK (+6 s en 6 s) ; 0 erreur.
@@ -241,8 +253,10 @@ Le journal ne contient jamais l'URL usher (elle porte le jeton `nauth` de sessio
 Non testé / limites : autres chaînes en VOD/highlight abonnés (trois chaînes testées : kenbogard, otplol_, gotaga) ;
 vitesse x 0.5 … x 2.0 (affichée dans Options, non testée) ; double-tap simulé sans effet (non concluant, voir section
 suivante) ; retour d'« Audio uniquement » vers Auto : la lecture est repartie vers 1:00 au lieu de la position courante
-(2 essais, cause non établie) ; reprise de position après fermeture de l'app (non testée ; les relances ont repris à
-une position mémorisée non nulle) ; VOD supprimées (non gérées) ; si Twitch change la clé CDN, les noms de renditions
+(2 essais, cause non établie) ; reprise après fermeture : marche pour l'archive et le highlight (voir ci-dessus), mais
+la position reprise est un point de sauvegarde de quelques secondes antérieur à la fermeture (force-stop), et un
+highlight regardé seulement ~37 s avant la fermeture est reparti de 0:00 ; rouvrir l'app seule ne revient pas sur le
+lecteur (accueil) ; VOD supprimées (non gérées) ; si Twitch change la clé CDN, les noms de renditions
 ou l'API GQL, le correctif retombe sur le message abonnés. C'est un contournement d'une restriction d'abonnement
 (comme VODHunter), hors patches Lurk.
 
@@ -525,5 +539,8 @@ publiée, elle permettrait de signer une fausse mise à jour de l'app).
   `capture-twouichdroid-22h20-highlight-abonnes-gotaga.png`, `capture-twouichdroid-22h20-highlight-abonnes-gotaga-controles.png`,
   `capture-twouichdroid-22h21-highlight-abonnes-gotaga-apres-glissement.png`, `capture-twouichdroid-22h22-highlight-gotaga-options.png`,
   `capture-twouichdroid-22h23-highlight-gotaga-options-480p30.png`, `capture-twouichdroid-22h23-highlight-gotaga-audio-uniquement.png`,
-  `capture-twouichdroid-22h26-highlight-abonnes-gotaga-lecture.png` et `logcat-twouichdroid-22h20-22h26-highlight-gotaga.txt`
-  (64 fichiers dans `preuves/`).
+  `capture-twouichdroid-22h26-highlight-abonnes-gotaga-lecture.png` et `logcat-twouichdroid-22h20-22h26-highlight-gotaga.txt` ;
+  reprise après fermeture de l'app (27/12 22:35–22:43) : `capture-twouichdroid-22h39-reouverture-app-accueil.png`,
+  `capture-twouichdroid-22h39-vod-abonnes-otplol-reprise.png`, `capture-twouichdroid-22h40-highlight-gotaga-avant-fermeture.png`,
+  `capture-twouichdroid-22h43-highlight-gotaga-avant-fermeture.png`, `capture-twouichdroid-22h43-highlight-gotaga-apres-reouverture.png`
+  et `logcat-twouichdroid-22h35-22h43-reprise-apres-fermeture.txt` (70 fichiers dans `preuves/`).
