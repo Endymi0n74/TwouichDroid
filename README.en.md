@@ -6,14 +6,14 @@ Twitch 31.7.0 patched with Lurk 1.15.0 (Morphe) + dex fixes. Re-signed APK, pack
 
 ## Download
 
-- APK : `twouichdroid-31.7.0-lurk-1.15.0.apk` (140 539 385 bytes)
+- APK : `twouichdroid-1.0.0.apk` (140 539 385 bytes)
 - SHA-256 : `f5582d6528d4d354a97620f569b0d64b7b5f1a4f770d66238df20129c90a3964`
 - Release : https://github.com/Endymi0n74/TwouichDroid/releases/tag/v1.0.0
 
 ## Installation
 
 ```bash
-adb install -r twouichdroid-31.7.0-lurk-1.15.0.apk
+adb install -r twouichdroid-1.0.0.apk
 ```
 
 ## Features
