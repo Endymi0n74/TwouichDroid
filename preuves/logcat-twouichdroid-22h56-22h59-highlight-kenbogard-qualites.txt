@@ -16,8 +16,8 @@ Journal (logcat) :
   12-27 22:56:26.471 16994 17176 D TwitchVodUnlock: vsoFor vid=2970481960 subOnly=true
   12-27 22:56:27.085 16994 17176 D TwitchVodUnlock: VOD debloque 2970481960 -> https://d3stzm2eumvgb4.cloudfront.net/9b81cf5ed41c47a74250_kenbogard_17843874676_6837805028/1080p60/highlight-2970481960.m3u8
 
-Chaque qualite (15 s de mesure ; position media_session au debut -> a la fin ; debit recu eth0) :
-  lancement 22:56:39 : state=3, position 991 355 ms (16:31 ; reprise sur la position memorisee de la VOD)
+Chaque qualite (~15 s de mesure, 16 s pour 360p30 ; position media_session au debut -> a la fin ; debit recu eth0) :
+  lancement 22:56:39 : state=3, position 991 355 ms (16:31 ; position de depart ~16:20, origine non etablie)
   1080p60         : 22:56:50 1 003 100 -> 22:57:05 1 018 099 (+14 999 en 15 s), state=3, 10 716 kbit/s
   720p60          : 22:57:14 1 023 643 -> 22:57:29 1 038 653 (+15 010 en 15 s), state=3,  4 504 kbit/s
   480p30          : 22:57:37 1 047 245 -> 22:57:52 1 062 270 (+15 025 en 15 s), state=3,    941 kbit/s
@@ -26,7 +26,7 @@ Chaque qualite (15 s de mesure ; position media_session au debut -> a la fin ; d
   Audio uniquement: 22:58:47 1 118 153 -> 22:59:02 1 133 152 (+14 999 en 15 s), state=3,    144 kbit/s
   retour Auto     : 22:59:11 state=3, position 315 230 ms (5:15) ; Options rouverte : Auto coche ; a 23:00:50 : 417 306 ms (6:57)
 
-Cote CDN (sonde bw_probe.py 2970481960, moyenne de 3 segments = 28 s du flux reel) :
+Cote CDN (sonde bw_probe.py 2970481960, moyenne des 3 premiers segments = 28 s, debut du highlight ; indicatif) :
   1080p60 7 250 kbit/s ; 720p60 3 147 ; 480p30 1 325 ; 360p30 665 ; 160p30 281 ; audio_only 193.
   hl_probe.py 2970481960 : 1080p60, 720p60, 480p30, 360p30, 160p30, audio_only, chunked -> 200 ; 936p60 -> 403 ; jeton public restreint=True qualites=7.
 
