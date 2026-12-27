@@ -1,0 +1,38 @@
+TwouichDroid 31.7.0 (com.twouich.droid) - BlueStacks (127.0.0.1:5555) - 27/12/2026 22:56-22:59
+Toutes les qualites du menu Options, sur un highlight reserve aux abonnes debloque (build publie f5582d65..., release v31.7.0).
+VOD : highlight abonne kenbogard 2970481960 ("ASO 2 RUN 2", 48:01 ; jeton public restreint a 7 qualites ; 936p60 -> 403).
+Methode : am force-stop ; logcat -c ; am start -a android.intent.action.VIEW -d twitch://video/v2970481960 ; controls (tap 150 320) ;
+roue dentee (690 73) -> Options ; pour chaque qualite : tap sur la ligne, tap "Appliquer" (621 1240), 4 s, puis 15 s de mesure
+(rx_bytes sur eth0 de BlueStacks, 2 lectures a 15 s d'ecart ; dumpsys media_session avant/apres ; capture d'ecran).
+Extraits filtres de logcat (sans jeton de session). Releves uiautomator/rx/media_session non archives tels quels, transcrits ici.
+
+Options affichees (uiautomator dump, 22:56) : "OPTIONS DE QUALITE" : Auto (coche), 1080p60, 720p60, 480p30, 360p30, 160p30 ;
+"OPTIONS D'AFFICHAGE" : Audio uniquement ; "VITESSE" : x 0.5, x 0.75, x 1.0 (coche), x 1.25, x 1.5, x 1.75, x 2.0 ; bouton "Appliquer".
+Les lignes 1080p60, 720p60, 480p30, 360p30, 160p30, Audio uniquement : captures dans preuves/ (voir README).
+
+Journal (logcat) :
+  logcat -c a 22:56:25 ; log_q_a.txt (releve a 22:56:40) : 2603 lignes, 0 crash, 0 erreur AmazonIVS ;
+  log_q_b.txt (releve a 22:59:16) : 3390 lignes, 0 crash, 0 erreur AmazonIVS ;
+  12-27 22:56:26.471 16994 17176 D TwitchVodUnlock: vsoFor vid=2970481960 subOnly=true
+  12-27 22:56:27.085 16994 17176 D TwitchVodUnlock: VOD debloque 2970481960 -> https://d3stzm2eumvgb4.cloudfront.net/9b81cf5ed41c47a74250_kenbogard_17843874676_6837805028/1080p60/highlight-2970481960.m3u8
+
+Chaque qualite (15 s de mesure ; position media_session au debut -> a la fin ; debit recu eth0) :
+  lancement 22:56:39 : state=3, position 991 355 ms (16:31 ; reprise sur la position memorisee de la VOD)
+  1080p60         : 22:56:50 1 003 100 -> 22:57:05 1 018 099 (+14 999 en 15 s), state=3, 10 716 kbit/s
+  720p60          : 22:57:14 1 023 643 -> 22:57:29 1 038 653 (+15 010 en 15 s), state=3,  4 504 kbit/s
+  480p30          : 22:57:37 1 047 245 -> 22:57:52 1 062 270 (+15 025 en 15 s), state=3,    941 kbit/s
+  360p30          : 22:58:00 1 070 875 -> 22:58:16 1 085 884 (+15 009 en 16 s), state=3,    454 kbit/s
+  160p30          : 22:58:24 1 094 499 -> 22:58:39 1 109 514 (+15 015 en 15 s), state=3,    354 kbit/s
+  Audio uniquement: 22:58:47 1 118 153 -> 22:59:02 1 133 152 (+14 999 en 15 s), state=3,    144 kbit/s
+  retour Auto     : 22:59:11 state=3, position 315 230 ms (5:15) ; Options rouverte : Auto coche ; a 23:00:50 : 417 306 ms (6:57)
+
+Cote CDN (sonde bw_probe.py 2970481960, moyenne de 3 segments = 28 s du flux reel) :
+  1080p60 7 250 kbit/s ; 720p60 3 147 ; 480p30 1 325 ; 360p30 665 ; 160p30 281 ; audio_only 193.
+  hl_probe.py 2970481960 : 1080p60, 720p60, 480p30, 360p30, 160p30, audio_only, chunked -> 200 ; 936p60 -> 403 ; jeton public restreint=True qualites=7.
+
+Nettete de l'image (moyenne |Laplacien| de la zone video 720x400 des captures, PIL + numpy) :
+  1080p60 15,50 ; 720p60 12,20 ; 480p30 9,06 ; 360p30 7,03 ; 160p30 3,51 (decroit avec la qualite).
+
+Lecture : les 6 qualites proposees fonctionnent (image et debit decroissants, lecture continue, 0 erreur), y compris
+"Audio uniquement" (ecran noir, chat replay, position qui avance). Retour sur Auto : la video revient, mais la lecture est
+repartie de 5:15 au lieu de 18:53 (meme comportement qu'aux essais precedents : 7:22 -> 1:00 et 1:42 -> 1:04 ; cause non etablie).
