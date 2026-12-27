@@ -136,8 +136,8 @@ Vérifié sur BlueStacks (27/12 17:39–17:56, 6 lancements à froid + navigatio
   les 7 relevés (2853–3965 lignes) ; journal `vsoFor vid=2962303269 subOnly=true` puis
   `VOD debloque 2962303269 -> …/720p60/index-dvr.m3u8` (`preuves/logcat-twouichdroid-20h58-21h11-vod-otplol.txt`).
 - **Sauts, qualité et highlights (21:17–21:42)** : voir « Sauts et qualité dans les vidéos débloquées » et la section
-  « VOD et highlights réservés aux abonnés ». L'app est laissée sur le highlight kenbogard 2964005405, réglage de qualité
-  remis sur Auto (état final dans la section des highlights).
+  « VOD et highlights réservés aux abonnés ». L'app est ensuite passée sur le highlight gotaga 2962470266 (22:20–22:26) ;
+  état final : réglage Auto, en lecture (voir la section des highlights).
 
 (*) erreurs = `FATAL EXCEPTION` / `VerifyError` / `SoLoaderDSONotFound` / `libreactnative.so` / `UnsatisfiedLinkError` /
 `ANR in` / `Fatal signal` dans le logcat.
@@ -181,7 +181,7 @@ Fichiers : `fixes/TwitchVodUnlock.java` (source), `fixes/TwitchVodUnlock.smali` 
 (hook), `fixes/apply-fixes.sh` (baksmali/smali de classes2.dex, copie du smali, réassemblage), `fixes/rebuild_apk.py`
 (remplace `classes2.dex`, `classes5.dex`, `classes7.dex` dans l'APK Morphe).
 
-Vérifié (27/12 20:33–20:34, 20:58–21:12 et 21:34–21:42 ; builds `98995850…` pour les archives et `f5582d65…` pour les
+Vérifié (27/12 20:33–20:34, 20:58–21:12, 21:34–21:42 et 22:20–22:26 ; builds `98995850…` pour les archives et `f5582d65…` pour les
 highlights et la non-régression, relances à froid ; une 1re version du correctif, même principe avec un journal plus
 bavard, avait déjà joué la VOD kenbogard à 20:28–20:29) :
 
@@ -215,42 +215,63 @@ bavard, avait déjà joué la VOD kenbogard à 20:28–20:29) :
   CDN ; pas de 1080p60/936p60 pour ce highlight de 2021, 720p60 en tête) ; la lecture démarre (`state=3`, +6 s en 6 s,
   chat replay ; `capture-twouichdroid-21h40-highlight-abonnes-otplol.png`), 0 erreur ; Options : 720p60, 480p30, 360p30,
   160p30, Audio uniquement ;
+- **Highlight abonné gotaga 2962470266** (« Temps fort : #KOZZYVCT ! On int sur RL puis aniimo avec Micka & Doig »,
+  8:58, 18/12/2026 ; jeton public restreint à 7 qualités, usher → 403 ; CDN : 1080p60, 720p60, 480p30, 360p30, 160p30,
+  audio_only et chunked → 200, 936p60 → 403) : 3e chaîne, testé à froid à 22:20 avec le build `f5582d65…` — `vsoFor
+  vid=2962470266 subOnly=true` puis `VOD debloque 2962470266 -> …/599a15b6adaccd9fb2b6_gotaga_55172292240_2596752514/1080p60/highlight-2962470266.m3u8` ;
+  la lecture démarre (image, chat replay, `state=3`, 10 887 ms à 22:20:37 puis +18 s en 18 s ;
+  `capture-twouichdroid-22h20-highlight-abonnes-gotaga.png`), l'écran des contrôles montre Gotaga, le titre, 0:29 / 8:58
+  et le bouton « S'abonner » (`capture-twouichdroid-22h20-highlight-abonnes-gotaga-controles.png`) ; Options : Auto,
+  1080p60, 720p60, 480p30, 360p30, 160p30, Audio uniquement, vitesses x 0.5 à x 2.0
+  (`capture-twouichdroid-22h22-highlight-gotaga-options.png`) ; glissement du curseur de la barre : 79 896 → 299 290 ms
+  (1:20 → 4:59, `capture-twouichdroid-22h21-highlight-abonnes-gotaga-apres-glissement.png`), puis la lecture continue
+  (301 804 ms 4 s plus tard) ; 480p30 : 1 400 kbit/s sur 20 s, sélection conservée
+  (`capture-twouichdroid-22h23-highlight-gotaga-options-480p30.png`) ; « Audio uniquement » : lecture continue écran noir
+  avec chat replay, 295 kbit/s sur 15 s (`capture-twouichdroid-22h23-highlight-gotaga-audio-uniquement.png`), retour sur
+  Auto = vidéo de nouveau affichée, mais la lecture repart vers 1:00 (voir « Sauts et qualité »)
+  (`capture-twouichdroid-22h26-highlight-abonnes-gotaga-lecture.png`) ; 0 erreur, 0 erreur AmazonIVS sur les 4 relevés
+  (2672–3493 lignes ; `logcat-twouichdroid-22h20-22h26-highlight-gotaga.txt`) ; l'app est laissée sur ce highlight,
+  réglage Auto, en lecture (2:25 à 22:26:32) ;
 - **VOD publique Mynthos 2970060393** : `subOnly=false` → chemin usher normal, lecture OK ;
 - **Non-régression sur le build `f5582d65…`** : archive abonné otplol_ 2962303269 → `…/720p60/index-dvr.m3u8`, lecture
   OK (+6 s en 6 s) ; VOD publique Mynthos 2970060393 → `subOnly=false`, lecture OK (+6 s en 6 s) ; 0 erreur.
 
 Le journal ne contient jamais l'URL usher (elle porte le jeton `nauth` de session).
 
-Non testé / limites : autres chaînes en VOD/highlight abonnés (seules kenbogard et otplol_ sont testées) ; « Audio
-uniquement » (affiché dans Options, non testé) ; double-tap simulé sans effet (non concluant, voir section suivante) ;
-glissement de la barre de progression non testé sur un highlight (les boutons −10/+30, eux, marchent) ; reprise de
-position après fermeture de l'app (non testée ; les relances ont repris à une position mémorisée non nulle) ; VOD
-supprimées (non gérées) ; si Twitch change la clé CDN, les noms de renditions ou l'API GQL, le correctif retombe sur le
-message abonnés. C'est un contournement d'une restriction d'abonnement (comme VODHunter), hors patches Lurk.
+Non testé / limites : autres chaînes en VOD/highlight abonnés (trois chaînes testées : kenbogard, otplol_, gotaga) ;
+vitesse x 0.5 … x 2.0 (affichée dans Options, non testée) ; double-tap simulé sans effet (non concluant, voir section
+suivante) ; retour d'« Audio uniquement » vers Auto : la lecture est repartie vers 1:00 au lieu de la position courante
+(2 essais, cause non établie) ; reprise de position après fermeture de l'app (non testée ; les relances ont repris à
+une position mémorisée non nulle) ; VOD supprimées (non gérées) ; si Twitch change la clé CDN, les noms de renditions
+ou l'API GQL, le correctif retombe sur le message abonnés. C'est un contournement d'une restriction d'abonnement
+(comme VODHunter), hors patches Lurk.
 
-## Sauts et qualité dans les vidéos débloquées (27/12 21 h)
+## Sauts et qualité dans les vidéos débloquées (27/12 21 h–22 h)
 
 Testé sur la VOD archive abonnés otplol_ 2962303269 (build `98995850…`, même code de manifeste dans `f5582d65…` ;
-options et bouton +30 re-vérifiés sur `f5582d65…` à 21:42) et sur le highlight abonné kenbogard 2964005405 (build
-`f5582d65…`). Positions lues dans `dumpsys media_session` (session `androidx.media3.session.id.Twitch`, `state=3` =
-lecture) ; débit reçu mesuré sur `eth0` de BlueStacks (octets reçus / durée). Les relevés `media_session`, `rx_bytes` et
-`uiautomator dump` n'ont pas été archivés tels quels : leurs valeurs sont transcrites dans ce tableau et dans les deux
-extraits de logs `preuves/logcat-twouichdroid-21h17-21h28-vod-archive-saut-qualite.txt` et
-`preuves/logcat-twouichdroid-21h34-21h42-highlight-apres-correctif.txt` (qui contiennent aussi les compteurs des logs
-brutes) ; 0 erreur crash et 0 erreur AmazonIVS dans ces logs brutes.
+options et bouton +30 re-vérifiés sur `f5582d65…` à 21:42), sur le highlight abonné kenbogard 2964005405 (build
+`f5582d65…`) et sur le highlight abonné gotaga 2962470266 (build `f5582d65…`, 22:20–22:26). Positions lues dans
+`dumpsys media_session` (session `androidx.media3.session.id.Twitch`, `state=3` = lecture) ; débit reçu mesuré sur
+`eth0` de BlueStacks (octets reçus / durée). Les relevés `media_session`, `rx_bytes` et `uiautomator dump` n'ont pas été
+archivés tels quels : leurs valeurs sont transcrites dans ce tableau et dans les extraits de logs
+`preuves/logcat-twouichdroid-21h17-21h28-vod-archive-saut-qualite.txt`,
+`preuves/logcat-twouichdroid-21h34-21h42-highlight-apres-correctif.txt` et
+`preuves/logcat-twouichdroid-22h20-22h26-highlight-gotaga.txt` (qui contiennent aussi les compteurs des logs brutes) ;
+0 erreur crash et 0 erreur AmazonIVS dans ces logs brutes.
 
 | Action | Résultat |
 |---|---|
-| Glisser le curseur de la barre de progression (contrôles ouverts) | **Marche.** Archive : 7 329 026 → 4 120 189 ms (2:01 → 1:08), puis la lecture continue (+6 s en 6 s). Capture `…-21h11-vod-abonnes-otplol-apres-saut.png` (question à l'écran + chat replay à 1:08:40). Non testé sur highlight. |
+| Glisser le curseur de la barre de progression (contrôles ouverts) | **Marche.** Archive : 7 329 026 → 4 120 189 ms (2:01 → 1:08), puis la lecture continue (+6 s en 6 s). Capture `…-21h11-vod-abonnes-otplol-apres-saut.png` (question à l'écran + chat replay à 1:08:40). Highlight gotaga 2962470266 : 79 896 → 299 290 ms (1:20 → 4:59), puis 301 804 ms 4 s plus tard (`…-22h21-highlight-abonnes-gotaga-apres-glissement.png`). Un glissement fait contrôles masqués ne fait rien (revérifié sur ce highlight). |
 | Tap simple sur la barre de progression | **Rien** : la lecture continue au même endroit. |
 | Glisser la barre contrôles masqués | **Rien** (le geste est capté par l'écran vidéo). |
 | Bouton −10 s | **Marche.** Archive : 4 534 453 → 4 528 001 ms. Highlight : 76 001 → 67 000 ms. |
 | Bouton +30 s | **Marche.** Archive : 4 547 347 → 4 579 646 ms, et sur `f5582d65…` 5 173 670 → 5 206 000 ms. Highlight : 43 416 → 76 001 ms. |
 | Double-tap sur le côté de la vidéo (2 × `input tap` simulés, contrôles masqués) | **Aucun effet mesuré** (+3 012 ms en 3 s, +3 008 ms en 3 s) : non concluant, des taps adb simulés ne font pas un vrai double-tap ; non retesté autrement. |
-| Menu Options (roue dentée en haut à droite du lecteur) | Liste les qualités du manifeste reconstruit : archive otplol_ = Auto, 720p60, 480p30, 360p30, 160p30, Audio uniquement ; highlight kenbogard = Auto, 1080p60, 720p60, 480p30, 360p30, 160p30, Audio uniquement ; highlight otplol_ = Auto, 720p60, 480p30, 360p30, 160p30, Audio uniquement (`…-21h20-vod-archive-options-qualite.png`, `…-21h36-highlight-options-qualite.png`). Pas de 936p60 (absent du CDN pour ces vidéos). |
-| Choisir une qualité + « Appliquer » | **Marche.** La sélection persiste (Options rouverte : la ligne 480p30 est cochée ; relevé `uiautomator dump` non archivé). Effet mesuré : archive 160p30 = **307 kbit/s**, 480p30 = **1 630 kbit/s**, 720p60 = **3 684 kbit/s** ; highlight 480p30 = **1 274 kbit/s**, 720p60 = **3 379 kbit/s**. Images : `…-21h26-vod-archive-160p30.png` (floue) et `…-21h27-vod-archive-720p60.png` (nette). La lecture continue après chaque changement (`state=3`, position qui avance, 0 erreur). |
+| Menu Options (roue dentée en haut à droite du lecteur) | Liste les qualités du manifeste reconstruit : archive otplol_ = Auto, 720p60, 480p30, 360p30, 160p30, Audio uniquement ; highlight kenbogard = Auto, 1080p60, 720p60, 480p30, 360p30, 160p30, Audio uniquement ; highlight otplol_ = Auto, 720p60, 480p30, 360p30, 160p30, Audio uniquement ; highlight gotaga = Auto, 1080p60, 720p60, 480p30, 360p30, 160p30, Audio uniquement et vitesses x 0.5 à x 2.0 (`…-21h20-vod-archive-options-qualite.png`, `…-21h36-highlight-options-qualite.png`, `…-22h22-highlight-gotaga-options.png`). Pas de 936p60 (absent du CDN pour ces vidéos). |
+| Choisir une qualité + « Appliquer » | **Marche.** La sélection persiste (Options rouverte : la ligne 480p30 est cochée, `…-22h23-highlight-gotaga-options-480p30.png`). Effet mesuré : archive 160p30 = **307 kbit/s**, 480p30 = **1 630 kbit/s**, 720p60 = **3 684 kbit/s** ; highlight kenbogard 480p30 = **1 274 kbit/s**, 720p60 = **3 379 kbit/s** ; highlight gotaga 480p30 = **1 400 kbit/s**. Images : `…-21h26-vod-archive-160p30.png` (floue) et `…-21h27-vod-archive-720p60.png` (nette). La lecture continue après chaque changement (`state=3`, position qui avance, 0 erreur). |
 | Changement de qualité en cours de lecture | Au passage en 480p30 (archive), le lecteur redemande le manifeste : `vsoFor` est rappelé à 21:23:46 et ses 2 lignes journal apparaissent dans la même milliseconde (signe probable d'un service par le cache mémoire : une résolution complète prend ~0,7–0,9 s ; non mesuré). Pour 720p60, aucun nouvel appel ; la raison de cette différence n'est pas établie. |
-| Vitesse (x 0.5 … x 2.0) et « Audio uniquement » | Affichés dans Options ; **non testés**. |
+| « Audio uniquement » | **Marche.** Testé sur le highlight gotaga : écran noir, lecture qui continue sans repartir de zéro (373 299 ms en 480p30 à 22:23:05 → 405 965 ms à 22:23:37, puis 411 961 ms 7 s plus tard ; 295 kbit/s sur 15 s), chat replay, bouton « Audio uniquement » allumé (`…-22h23-highlight-gotaga-audio-uniquement.png`). **Retour sur Auto** : la vidéo revient (capture `…-22h26-highlight-abonnes-gotaga-lecture.png`), mais la lecture repart vers 1:00 (depuis 7:22 au 1er essai, depuis 1:42 au 2e) ; cause non établie. |
+| Vitesse (x 0.5 … x 2.0) | Affichée dans Options (x 1.0 coché) ; **non testée**. |
 
 ## Ouvrir les réglages
 
@@ -497,4 +518,9 @@ publiée, elle permettrait de signer une fausse mise à jour de l'app).
   `capture-twouichdroid-21h36-highlight-options-qualite.png`, `capture-twouichdroid-21h37-highlight-options-480p30.png`,
   `capture-twouichdroid-21h40-highlight-abonnes-otplol.png`, `capture-twouichdroid-21h41-highlight-abonnes-kenbogard-lecture.png`,
   `logcat-twouichdroid-21h17-21h28-vod-archive-saut-qualite.txt`, `logcat-twouichdroid-21h28-highlight-avant-correctif.txt`
-  et `logcat-twouichdroid-21h34-21h42-highlight-apres-correctif.txt` (56 fichiers dans `preuves/`).
+  et `logcat-twouichdroid-21h34-21h42-highlight-apres-correctif.txt` ; highlight abonné gotaga 2962470266 (27/12 22:20–22:26) :
+  `capture-twouichdroid-22h20-highlight-abonnes-gotaga.png`, `capture-twouichdroid-22h20-highlight-abonnes-gotaga-controles.png`,
+  `capture-twouichdroid-22h21-highlight-abonnes-gotaga-apres-glissement.png`, `capture-twouichdroid-22h22-highlight-gotaga-options.png`,
+  `capture-twouichdroid-22h23-highlight-gotaga-options-480p30.png`, `capture-twouichdroid-22h23-highlight-gotaga-audio-uniquement.png`,
+  `capture-twouichdroid-22h26-highlight-abonnes-gotaga-lecture.png` et `logcat-twouichdroid-22h20-22h26-highlight-gotaga.txt`
+  (64 fichiers dans `preuves/`).

@@ -1,0 +1,58 @@
+TwouichDroid 31.7.0 (com.twouich.droid) - BlueStacks (127.0.0.1:5555) - 27/12/2026 22:20-22:26
+Highlight reserve aux abonnes gotaga 2962470266 ('Temps fort : #KOZZYVCT ! On int sur RL puis aniimo avec Micka & Doig',
+8:58) sur le build publie f5582d65... (release v31.7.0). 3e chaine testee apres kenbogard 2964005405 et otplol_ 1133353924.
+Extraits filtres de logcat (sans jeton de session). Les positions, debits et etats d'interface cites plus bas
+proviennent de releves dumpsys media_session, /sys/class/net/eth0/statistics/rx_bytes et uiautomator dump non
+archives tels quels ; ils sont transcrits ici.
+
+Cote serveur (jeton public sans compte, sonde hl_probe) : jeton restreint (7 qualites), usher -> 403 ;
+CloudFront .../599a15b6adaccd9fb2b6_gotaga_55172292240_2596752514/ : 1080p60, 720p60, 480p30, 360p30, 160p30,
+audio_only et chunked -> 200 (highlight-2962470266.m3u8) ; 936p60 -> 403.
+
+Releves logcat -d complets :
+  log_hg1.txt     2672 lignes, 0 erreur(s) crash, 0 erreur(s) AmazonIVS, 2 ligne(s) TwitchVodUnlock : 22:20:37 lancement a froid, 1re capture
+  log_hg2.txt     3255 lignes, 0 erreur(s) crash, 0 erreur(s) AmazonIVS, 2 ligne(s) TwitchVodUnlock : 22:20:55-22:21:49 controles, glissement de la barre
+  log_hg3.txt     3406 lignes, 0 erreur(s) crash, 0 erreur(s) AmazonIVS, 2 ligne(s) TwitchVodUnlock : 22:23:05-22:25:11 480p30, Audio uniquement, retour Auto
+  log_hg4.txt     3493 lignes, 0 erreur(s) crash, 0 erreur(s) AmazonIVS, 2 ligne(s) TwitchVodUnlock : 22:26:32 etat final
+
+Lignes TwitchVodUnlock (log_hg4.txt, lancement a froid de 22:20:22) :
+  12-27 22:20:24.497 13640 13839 D TwitchVodUnlock: vsoFor vid=2962470266 subOnly=true
+  12-27 22:20:25.263 13640 13839 D TwitchVodUnlock: VOD debloque 2962470266 -> https://d3stzm2eumvgb4.cloudfront.net/599a15b6adaccd9fb2b6_gotaga_55172292240_2596752514/1080p60/highlight-2962470266.m3u8
+  12-27 22:20:22.315   698  5411 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=twitch://video/... flg=0x10000000 pkg=com.twouich.droid cmp=com.twouich.droid/tv.twitch.android.app.c
+  12-27 22:20:24.359 13640 13640 I CrashReporter: Started TwitchPlaybackService
+  12-27 22:20:23.187 13640 13794 D AmazonIVS: Amazon IVS Player SDK 1.57.0-rc.2
+  (aucune autre ligne TwitchVodUnlock : un seul appel vsoFor, a la relance de l'activite)
+
+Deroulement (heure du device, 720x1280 ; boutons : -10 s (254,226), pause/lecture (360,226), +30 s (470,226) ; barre y=416 ;
+engrenage Options (690,73) apres tap (150,320) ; lignes Options : Auto y=214, 1080p60 280, 720p60 346, 480p30 412,
+360p30 478, 160p30 544, Audio uniquement 676 ; Appliquer (621,1240)) :
+  22:20:22 lancement : am start -a android.intent.action.VIEW -d twitch://video/v2962470266 com.twouich.droid (app force-stop avant, logcat -c)
+  22:20:37 state=3 position=10887 ms description=Gotaga ; capture 22h20 (jeu Rocket League, webcam, chat replay)
+  22:20:55 state=3 position=28895 ms (+18 008 ms depuis 22:20:37) ; controls : Gotaga (badge verifie), 'Temps fort : #KOZZYVCT ! ...',
+    0:29 / 8:58, boutons -10 / pause / +30, boutons 'S'abonner' et 'Suivre' (donc non abonne) ; capture 22h20 controles
+  22:21:14 state=3 position=46903 ms ; input swipe 121 416 -> 400 416 sur controles deja masques : aucun effet (position suit l'horloge : 49 890 ms a 22:21:17)
+  22:21:46 position=79896 ms (1:20) ; tap 150 320 (controles), sleep 1, input swipe 186 415 -> 400 415 900 ms (curseur de la barre)
+  22:21:49 state=3 position=299290 ms (4:59) -> saut de 1:20 a 4:59 ; 22:21:53 position=301804 ms (la lecture continue, +2 514 ms en 4 s)
+    capture 22h21 apres-glissement : 4:59 / 8:58, Gotaga, titre, 'S'abonner', chat replay
+  22:22:0x Options ouvertes : Auto coche, 1080p60, 720p60, 480p30, 360p30, 160p30, Audio uniquement, x 0.5 a x 2.0 (x 1.0 coche), Appliquer ; capture 22h22
+  22:22:30 tap 480p30 (360 412) puis Appliquer (621 1240)
+  22:22:34 state=3 position=343298 ms ; 22:22:45 355290 ms ; 22:23:05 373299 ms (la lecture continue en 480p30)
+  22:22:45-22:23:05 debit eth0 480p30 : 1 400 kbit/s sur 20 s (state=3, 0 erreur)
+  22:23:1x Options rouvertes : 480p30 coche (x 1.0 coche) ; capture 22h23 options-480p30
+  22:23:29 tap Audio uniquement (360 676) puis Appliquer (621 1240)
+  22:23:37 state=3 position=405965 ms (6:46) ; 22:23:44 411961 ms (+5 996 ms en 7 s) ; capture 22h23 audio-uniquement :
+    ecran noir, 'Audio uniquement' allume, 6:46 / 8:58, boutons -10 / pause / +30, chat replay ; 0 erreur
+  22:23:45-22:24:00 debit eth0 Audio uniquement : 295 kbit/s sur 15 s ; 22:24:14 position=441960 ms (7:22), state=3
+  22:24:15-22:24:19 Options -> Auto -> Appliquer : 22:24:19 state=3 position=61107 ms (1:01) ; 22:24:23 63651 ms
+    -> la video revient, mais la lecture repart vers 1:00 au lieu de 7:22 (cause non etablie)
+  22:24:28 capture 22h24 (non archivee) : Options, Auto coche
+  22:24:56 2e essai : Audio uniquement -> Appliquer ; 22:25:02 state=3 position=102396 ms (1:42)
+  22:25:05 Options -> Auto -> Appliquer ; 22:25:11 state=3 position=64218 ms (1:04) -> meme retour vers ~1:00 (2e fois)
+  22:25:59 state=3 position=112234 ms ; 22:26:32 state=3 position=145249 ms (2:25), description=Gotaga
+  22:26 Options rouvertes : Auto coche (Audio uniquement non actif) ; controls : 1:58 / 8:58, Gotaga, titre, 'S'abonner', chat replay
+    etat final : capture 22h26 highlight-abonnes-gotaga-lecture (Auto, 1:58 / 8:58) ; a 22:26:32 : 2:25, state=3
+
+Captures dans preuves/ : 22h20 highlight-abonnes-gotaga (lecture + chat), 22h20 highlight-abonnes-gotaga-controles
+  (Gotaga, titre, 0:29 / 8:58, S'abonner), 22h21 highlight-abonnes-gotaga-apres-glissement (4:59 / 8:58),
+  22h22 highlight-gotaga-options (Auto coche, Audio uniquement, vitesses), 22h23 highlight-gotaga-options-480p30 (480p30 coche),
+  22h23 highlight-gotaga-audio-uniquement (ecran noir, 6:46 / 8:58), 22h26 highlight-abonnes-gotaga-lecture (Auto, 1:58 / 8:58).
