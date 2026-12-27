@@ -1,100 +1,44 @@
 TwouichDroid 31.7.0 (com.twouich.droid) - BlueStacks (127.0.0.1:5555) - 27/12/2026 22:35-22:43
-Reprise de lecture apres fermeture de l'app, sur des VOD reservees aux abonnes debloquees (build publie f5582d65...).
-Fermeture = am force-stop com.twouich.droid (processus tue) ; reouverture = icone du lanceur (monkey -p com.twouich.droid -c
-android.intent.category.LAUNCHER 1), puis relance de la meme VOD (am start -a android.intent.action.VIEW -d twitch://video/v<id>).
-Extraits filtres de logcat (sans jeton de session). Les positions et etats d'interface cites plus bas proviennent de releves
-dumpsys media_session, dumpsys activity et captures d'ecran ; les releves media_session ne sont pas archives tels quels, ils
-sont transcrits ici.
+Reprise de lecture apres fermeture de l'app, sur des VOD reservees aux abonnes debloquees (build publie f5582d65..., release v31.7.0).
+Methode : fermeture = am force-stop com.twouich.droid ; reouverture = icone du lanceur (monkey -p com.twouich.droid -c
+android.intent.category.LAUNCHER 1) ; puis relance de la meme VOD (am start -a android.intent.action.VIEW -d twitch://video/v<id>).
+Extraits filtres de logcat (sans jeton de session). Positions lues dans dumpsys media_session (releves non archives tels quels,
+transcrits ici ; l'heure du device peut differer d'environ 1-2 s de l'horodatage logcat).
+VOD testees : archive abonne otplol_ 2962303269 (debloquee en 720p60/index-dvr.m3u8) et highlight abonne gotaga 2967676798
+(R6, 2:20:09, debloque en 1080p60/highlight-2967676798.m3u8). Deroulement detaille et limites : README, section VOD/highlights.
 
-VOD testees : archive abonne otplol_ 2962303269 (2 h 56, debloquee en 720p60/index-dvr.m3u8) et highlight abonne gotaga
-2967676798 ('Temps fort : Soiree du TS sur R6 !', 2:20:09, debloque en 1080p60/highlight-2967676798.m3u8).
+Releves logcat -d complets (0 crash, 0 erreur AmazonIVS dans tous) :
+  log_rs_a.txt  1793 lignes, 0 ligne TwitchVodUnlock  : 22:36:06-22:36:26 fermeture archive + reouverture par le lanceur (accueil)
+  log_rs_b.txt  3994 lignes, 2 lignes TwitchVodUnlock : 22:36:06-22:37:08 + relance de l'archive otplol_
+  log_rs_c.txt  3902 lignes, 2 lignes TwitchVodUnlock : 22:38:46-22:39:24 2e essai archive (~2 min de lecture avant fermeture)
+  log_rs_d.txt  3430 lignes, 2 lignes TwitchVodUnlock : 22:40:51-22:41:18 highlight gotaga, 1er essai (37 s de lecture)
+  log_rs_e.txt  3326 lignes, 2 lignes TwitchVodUnlock : 22:43:14-22:43:39 highlight gotaga, 2e essai (~2 min de lecture)
 
-Releves logcat -d complets :
-  log_rs_a.txt   1793 lignes, 0 erreur(s) crash, 0 erreur(s) AmazonIVS, 0 ligne(s) TwitchVodUnlock : 22:36:06-22:36:26 fermeture archive + reouverture par le lanceur (accueil)
-  log_rs_b.txt   3994 lignes, 0 erreur(s) crash, 0 erreur(s) AmazonIVS, 2 ligne(s) TwitchVodUnlock : 22:36:06-22:37:08 + relance de l'archive otplol_
-  log_rs_c.txt   3902 lignes, 0 erreur(s) crash, 0 erreur(s) AmazonIVS, 2 ligne(s) TwitchVodUnlock : 22:38:46-22:39:24 2e essai archive (lecture ~2 min avant fermeture)
-  log_rs_d.txt   3430 lignes, 0 erreur(s) crash, 0 erreur(s) AmazonIVS, 2 ligne(s) TwitchVodUnlock : 22:40:51-22:41:18 highlight gotaga, 1er essai (37 s de lecture avant fermeture)
-  log_rs_e.txt   3326 lignes, 0 erreur(s) crash, 0 erreur(s) AmazonIVS, 2 ligne(s) TwitchVodUnlock : 22:43:14-22:43:39 highlight gotaga, 2e essai (~2 min de lecture avant fermeture)
+Lignes cles :
+  log_rs_a/b : 22:36:06.513 Force stopping com.twouich.droid ; 22:36:11.751 Start proc (lanceur) ; 22:36:12.568 Displayed ViewerLandingActivity
+               22:36:54.775 vsoFor vid=2962303269 subOnly=true ; 22:36:55.187 VOD debloque 2962303269 -> .../720p60/index-dvr.m3u8
+  log_rs_c   : 22:38:46.347 Force stopping ; 22:38:50.558 Start proc (lanceur) ; 22:38:51.271 Displayed ViewerLandingActivity
+               22:39:01.897 vsoFor vid=2962303269 subOnly=true ; 22:39:02.320 VOD debloque .../720p60/index-dvr.m3u8
+  log_rs_d   : 22:40:51.328 Force stopping ; 22:40:55.602 Start proc (lanceur) ; 22:40:56.324 Displayed ViewerLandingActivity
+               22:41:06.532 vsoFor vid=2967676798 subOnly=true ; 22:41:06.984 VOD debloque 2967676798 -> .../1080p60/highlight-2967676798.m3u8
+  log_rs_e   : 22:43:14.102 Force stopping ; 22:43:18.391 Start proc (lanceur) ; 22:43:19.181 Displayed ViewerLandingActivity
+               22:43:29.199 vsoFor vid=2967676798 subOnly=true ; 22:43:29.561 VOD debloque .../1080p60/highlight-2967676798.m3u8
 
-Lignes cles (ActivityManager / ActivityTaskManager / TwitchVodUnlock) :
-  [log_rs_a.txt - fermeture + reouverture app (aucune ligne TwitchVodUnlock : l'app rouvre sur l'accueil)]
-   12-27 22:36:06.513   698  1895 I ActivityManager: Force stopping com.twouich.droid appid=10096 user=0: from pid 14917
-   12-27 22:36:11.751   698   909 I ActivityManager: Start proc 14948:com.twouich.droid/u0a96 for next-top-activity {com.twouich.droid/tv.twitch.android.app.core.LandingActivity}
-   12-27 22:36:12.568   698   890 I ActivityTaskManager: Displayed com.twouich.droid/tv.twitch.android.feature.viewer.landing.ViewerLandingActivity: +828ms
-  [log_rs_b.txt - 1er essai archive : relance de la VOD]
-   12-27 22:36:06.513   698  1895 I ActivityManager: Force stopping com.twouich.droid appid=10096 user=0: from pid 14917
-   12-27 22:36:11.751   698   909 I ActivityManager: Start proc 14948:com.twouich.droid/u0a96 for next-top-activity {com.twouich.droid/tv.twitch.android.app.core.LandingActivity}
-   12-27 22:36:12.568   698   890 I ActivityTaskManager: Displayed com.twouich.droid/tv.twitch.android.feature.viewer.landing.ViewerLandingActivity: +828ms
-   12-27 22:36:54.677 14948 14948 I CrashReporter: Started TwitchPlaybackService
-   12-27 22:36:54.775 14948 14992 D TwitchVodUnlock: vsoFor vid=2962303269 subOnly=true
-   12-27 22:36:55.187 14948 14992 D TwitchVodUnlock: VOD debloque 2962303269 -> https://d3stzm2eumvgb4.cloudfront.net/01a8bfcadf7162f1ed54_otplol__318696159203_1797618845/720p60/index-dvr.m3u8
-  [log_rs_c.txt - 2e essai archive]
-   12-27 22:38:46.347   698  2134 I ActivityManager: Force stopping com.twouich.droid appid=10096 user=0: from pid 15337
-   12-27 22:38:50.558   698   909 I ActivityManager: Start proc 15365:com.twouich.droid/u0a96 for next-top-activity {com.twouich.droid/tv.twitch.android.app.core.LandingActivity}
-   12-27 22:38:51.271   698   890 I ActivityTaskManager: Displayed com.twouich.droid/tv.twitch.android.feature.viewer.landing.ViewerLandingActivity: +720ms
-   12-27 22:39:01.733 15365 15365 I CrashReporter: Started TwitchPlaybackService
-   12-27 22:39:01.897 15365 15539 D TwitchVodUnlock: vsoFor vid=2962303269 subOnly=true
-   12-27 22:39:02.320 15365 15539 D TwitchVodUnlock: VOD debloque 2962303269 -> https://d3stzm2eumvgb4.cloudfront.net/01a8bfcadf7162f1ed54_otplol__318696159203_1797618845/720p60/index-dvr.m3u8
-  [log_rs_d.txt - highlight, 1er essai]
-   12-27 22:40:51.328   698  4714 I ActivityManager: Force stopping com.twouich.droid appid=10096 user=0: from pid 16179
-   12-27 22:40:55.602   698   909 I ActivityManager: Start proc 16212:com.twouich.droid/u0a96 for next-top-activity {com.twouich.droid/tv.twitch.android.app.core.LandingActivity}
-   12-27 22:40:56.324   698   890 I ActivityTaskManager: Displayed com.twouich.droid/tv.twitch.android.feature.viewer.landing.ViewerLandingActivity: +728ms
-   12-27 22:41:06.366 16212 16212 I CrashReporter: Started TwitchPlaybackService
-   12-27 22:41:06.532 16212 16315 D TwitchVodUnlock: vsoFor vid=2967676798 subOnly=true
-   12-27 22:41:06.984 16212 16315 D TwitchVodUnlock: VOD debloque 2967676798 -> https://d3stzm2eumvgb4.cloudfront.net/ee3bc19033411e0a06ad_gotaga_86677404836_2390376709/1080p60/highlight-2967676798.m3u8
-  [log_rs_e.txt - highlight, 2e essai]
-   12-27 22:43:14.102   698  1410 I ActivityManager: Force stopping com.twouich.droid appid=10096 user=0: from pid 16569
-   12-27 22:43:18.391   698   909 I ActivityManager: Start proc 16598:com.twouich.droid/u0a96 for next-top-activity {com.twouich.droid/tv.twitch.android.app.core.LandingActivity}
-   12-27 22:43:19.181   698   890 I ActivityTaskManager: Displayed com.twouich.droid/tv.twitch.android.feature.viewer.landing.ViewerLandingActivity: +796ms
-   12-27 22:43:29.035 16598 16598 I CrashReporter: Started TwitchPlaybackService
-   12-27 22:43:29.199 16598 16736 D TwitchVodUnlock: vsoFor vid=2967676798 subOnly=true
-   12-27 22:43:29.561 16598 16736 D TwitchVodUnlock: VOD debloque 2967676798 -> https://d3stzm2eumvgb4.cloudfront.net/ee3bc19033411e0a06ad_gotaga_86677404836_2390376709/1080p60/highlight-2967676798.m3u8
+Resultat (positions media_session ; captures dans preuves/) :
+  1) Archive otplol_ 2962303269 :
+     - fermeture a 22:36:06 : pos 5 179 606 ms (1:26:19), state=3 ; apres reouverture + relance : 22:37:00 pos 5 158 670 ms (1:25:58),
+       22:37:08 pos 5 167 674 (+9 004 en 8 s) ; session de 13 s avant fermeture -> reprise ~25 s avant la position de fermeture.
+     - 2e essai : 22:38:46 (Force stopping 22:38:46.347) pos 5 266 769 ms (1:27:46) -> reprise 5 256 001 ms (lu ~1 s apres le debut,
+       soit ~1:27:35) ; 22:39:23 pos 5 275 730 ms (+19 729 en 19,7 s) ; capture 22h39-vod-abonnes-otplol-reprise : plateau de
+       l'emission + chat replay ('Flonou: @reqo_b ah bordel j'avais 50 EUR...').
+  2) Highlight gotaga 2967676798 :
+     - 1er essai : fermeture a 22:40:51 : pos 37 608 ms (0:37) -> apres reouverture + relance : 22:41:11 pos 2 276 ms,
+       22:41:17 pos 8 263 (+5 987 en 6 s) => reparti de ~0:00 (pas de 0:37) ; capture 22h40-highlight-gotaga-avant-fermeture (0:37).
+     - 2e essai : fermeture a 22:43:14 : pos 125 434 ms (2:05) -> apres reouverture + relance : 22:43:33 pos 121 758 ms (~3 s
+       apres le debut, soit vers 2:00), 22:43:38 pos 127 774 (+6 016 en 5 s) ; captures 22h43-highlight-gotaga-avant-fermeture
+       et -apres-reouverture (meme scene R6, chat replay avec les memes messages 'NO_vrax: Renfo encore la ou tu etais', 'MrCh1ng: Calmos').
+  Reouverture de l'app seule (log_rs_a) : accueil (onglet Live, 'From channels you follow', popup 'Stream Recaps'), aucun vsoFor ;
+  capture 22h39-reouverture-app-accueil. Etat final 22:45:06 : state=3 pos 214 833 ms (3:34), description=Gotaga.
 
-Deroulement (heure du device) :
-1) Archive abonne otplol_ 2962303269, 1er passage (22:35:38-22:37:08) :
-  22:35:4x lancement (apres force-stop et logcat -c) : la VOD reprend deja a une position memorisee (~1:25:5x), pas a 0
-  22:35:54 state=3 position=5167573 ms (1:26:07) description=otplol_
-  22:36:06 state=3 position=5179606 ms (1:26:19)
-  22:36:06.513 Force stopping com.twouich.droid ; 22:36:08 pid vide, plus aucune session media_session
-  22:36:11.751 Start proc (lanceur) ; 22:36:12.568 Displayed ViewerLandingActivity ; 22:36:25 capture accueil :
-    onglet Live, 'From channels you follow', popup 'Stream Recaps' -> l'app rouvre sur l'accueil, pas sur le lecteur
-  22:36:54.775 vsoFor vid=2962303269 subOnly=true ; 22:36:55.187 VOD debloque 2962303269 -> .../720p60/index-dvr.m3u8
-  22:37:00 state=3 position=5158670 ms (1:25:58) ; 22:37:08 position=5167674 ms (+9 004 ms en 8 s : lecture normale)
-    capture 22:39 (prise a 22:37:08) : plateau de l'emission + chat replay ('Flonou: @reqo_b ah bordel j'avais 50 EUR...')
-    -> session de 13 s avant fermeture ; reprise ~25 s avant la position de fermeture (pas de nouveau point de sauvegarde en 13 s)
-2) Archive abonne otplol_ 2962303269, 2e passage (lecture ~2 min, 22:36:54-22:39:24) :
-  22:38:11 state=3 position=5230716 ms (1:27:10)
-  22:38:46 state=3 position=5266769 ms (1:27:46)
-  22:38:46.347 Force stopping com.twouich.droid ; 22:38:48 pid vide, plus de session media_session
-  22:38:50.558 Start proc (lanceur) ; 22:38:51.271 Displayed ViewerLandingActivity
-  22:39:01.897 vsoFor vid=2962303269 subOnly=true ; 22:39:02.320 VOD debloque 2962303269 -> .../720p60/index-dvr.m3u8
-  22:39:03 state=3 position=5256001 ms (1:27:36) -> reprise ~11 s avant la position de fermeture (1:27:46)
-  22:39:23 state=3 position=5275730 ms (1:27:55 ; +19 729 ms en 19,7 s)
-    capture 22:39 apres reprise : image de l'emission (animateur au bonnet de Noel, plateau) + chat replay
-3) Highlight abonne gotaga 2967676798 (Rocket League/TS sur R6, 2:20:09), 1er essai court (22:40:09-22:41:18) :
-  22:40:20 state=3 position=7557 ms (0:07) description=Gotaga
-  22:40:51 state=3 position=37608 ms (0:37) ; capture 22:40 : ecran R6 'EXCLURE UN ASSAILLANT' + chat replay
-  22:40:51.328 Force stopping com.twouich.droid
-  22:40:55.602 Start proc (lanceur) ; 22:40:56.324 Displayed ViewerLandingActivity
-  22:41:06.532 vsoFor vid=2967676798 subOnly=true ; 22:41:06.984 VOD debloque 2967676798 -> .../1080p60/highlight-2967676798.m3u8
-  22:41:11 state=3 position=2276 ms (0:02) ; 22:41:17 position=8263 ms (+5 987 ms en 6 s)
-    -> la lecture est repartie de ~0:00, pas de 0:37 : position pas encore enregistree apres 37 s de lecture
-4) Highlight abonne gotaga 2967676798, 2e essai (lecture ~2 min, 22:41:11-22:43:39) :
-  22:43:13 state=3 position=125434 ms (2:05) ; capture 22:43 avant fermeture : R6 (5v5, 'RENFORCER') + chat replay
-  22:43:14.102 Force stopping com.twouich.droid ; 22:43:16 pid vide, plus de session media_session
-  22:43:18.391 Start proc (lanceur) ; 22:43:19.181 Displayed ViewerLandingActivity
-  22:43:29.199 vsoFor vid=2967676798 subOnly=true ; 22:43:29.561 VOD debloque 2967676798 -> .../1080p60/highlight-2967676798.m3u8
-  22:43:33 state=3 position=121758 ms (2:01, ~3 s apres le debut de lecture -> reprise vers 2:00) ; 22:43:38 position=127774 ms
-    capture 22:43 apres reouverture : R6 (meme scene, piece avec canape et coequipier) + chat replay avec les memes messages
-    ('NO_vrax: Renfo encore la ou tu etais', 'MrCh1ng: Calmos', ligne Nightbot) -> reprise ~6 s avant la position de fermeture (2:05)
-
-Bilan : la position est memorisee et reprise a la reouverture de la VOD (archive et highlight), a quelques secondes pres
-(point de sauvegarde anterieur a la fermeture brutale force-stop, qui ne laisse pas l'app sauvegarder au moment exact).
-Rouvrir l'app par l'icone ramene sur l'accueil (aucun retour automatique sur le lecteur) ; la reprise s'applique en
-relancant la meme VOD. Un highlight regarde seulement 37 s avant la fermeture est reparti de 0:00.
-Etat final a 22:45:06 : state=3 position=214833 ms (3:34), description=Gotaga ; l'app est laissee sur le highlight
-gotaga 2967676798 en lecture (reglage Auto).
-
-Captures dans preuves/ : 22h39 reouverture-app-accueil (accueil apres reouverture), 22h39 vod-abonnes-otplol-reprise
-  (archive reprise apres fermeture), 22h40 highlight-gotaga-avant-fermeture (0:37), 22h43 highlight-gotaga-avant-fermeture
-  (2:05), 22h43 highlight-gotaga-apres-reouverture (reprise vers 2:00).
+Lecture : la position est memorisee et reprise pour l'archive et le highlight. Les ecarts de quelques secondes (et le ~0:00 du
+1er essai highlight) suggerent un enregistrement periodique de la position (non mesure) que le force-stop empeche d'actualiser.
