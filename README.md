@@ -483,10 +483,13 @@ publiée, elle permettrait de signer une fausse mise à jour de l'app).
   `TwitchRNHost.smali` (source smali modifiée de `ensureSoLoaderInitialized`), `TwitchVodUnlock.java` + `.smali`
   (déblocage des VOD archives et des highlights abonnés), `rebuild-vodunlock.sh` (régénère le smali VOD depuis le Java),
   `patch_qso.py` (hook `qso.b`), `rebuild_apk.py` (remplacement de `classes2.dex`,
-  `classes5.dex`, `classes7.dex`) ; `probes/` : `find_subonly.py` (liste les VOD d'une chaîne et dit si leur jeton est
-  restreint aux abonnés, via GQL ; ex. `python fixes/probes/find_subonly.py otplol_`), `tok_probe.py` (jeton du VOD +
-  réponse de l'usher), `cf_probe.py` (seekPreviewsURL et test des qualités CloudFront) — outils de vérification du
-  test otplol_.
+  `classes5.dex`, `classes7.dex`) ; `probes/` : `find_subonly.py` (liste les archives d'une chaîne et dit si leur jeton
+  est restreint aux abonnés, via GQL ; ex. `python fixes/probes/find_subonly.py otplol_`), `tok_probe.py` (jeton du
+  VOD + réponse de l'usher), `cf_probe.py` (seekPreviewsURL et test des qualités CloudFront, archives),
+  `find_highlights.py` (highlights d'une chaîne et restriction de leur jeton ; ex. `python
+  fixes/probes/find_highlights.py gotaga`) et `hl_probe.py` (pour un highlight : clé CDN, renditions
+  `<qualité>/highlight-<id>.m3u8`, jeton public, réponse de l'usher ; ex. `python fixes/probes/hl_probe.py 2962470266`)
+  — outils de vérification des tests VOD (archives otplol_ ; highlights kenbogard, otplol_, gotaga).
 - `preuves/` — `capture-11h02-bttv-pugPls.png`, `capture-11h03-ffz-KEKW.png`, les deux `compare-*.png` et
   `irc-mynthos-11h01-11h11.txt` (vérifications BTTV/FFZ vers 11:01–11:03 ; les captures 7TV de 10:31 n'ont pas été
   conservées) ; `capture-11h28-accueil-connecte.png`, `capture-11h29-live-mynthos-chat.png` et
