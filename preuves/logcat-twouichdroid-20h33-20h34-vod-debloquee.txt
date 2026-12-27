@@ -1,0 +1,30 @@
+TwouichDroid 31.7.0 (com.twouich.droid) - BlueStacks (127.0.0.1:5555) - 27/12/2026 20:33-20:34
+Build final (SHA-256 98995850...) : correctif deblocage des VOD reservees aux abonnes (classe TwitchVodUnlock + hook qso.b).
+Extraits filtres de logcat (sans jeton de session).
+
+== 20:33:12-20:33:28 kenbogard v2970076220 (VOD abonnes)
+   log_unlock_final.txt : 2721 lignes, 0 erreur(s) (FATAL EXCEPTION|VerifyError|SoLoaderDSONotFound|libreactnative.so|UnsatisfiedLinkError|ANR in|Fatal signal)
+   12-27 20:33:15.748  4809  4809 I CrashReporter: Fragment onCreate Vod@135162630
+   12-27 20:33:15.878  4809  4809 I CrashReporter: Fragment onStart Vod@135162630
+   12-27 20:33:15.970  4809  4809 I CrashReporter: Fragment onResume Vod@135162630
+   12-27 20:33:16.361  4809  4809 I CrashReporter: Started TwitchPlaybackService
+   12-27 20:33:16.506  4809  4854 D TwitchVodUnlock: vsoFor vid=2970076220 subOnly=true
+   12-27 20:33:16.881  4809  4854 D TwitchVodUnlock: VOD debloque 2970076220 -> https://d3stzm2eumvgb4.cloudfront.net/46831be35c3d638324eb_kenbogard_318725839842_1798359322/1080p60/index-dvr.m3u8
+
+== 20:34:42-20:34:58 kenbogard v2970076220 (VOD abonnes), relance
+   log_unlock_final2.txt : 2721 lignes, 0 erreur(s) (FATAL EXCEPTION|VerifyError|SoLoaderDSONotFound|libreactnative.so|UnsatisfiedLinkError|ANR in|Fatal signal)
+   12-27 20:34:41.515  5417  5417 I CrashReporter: Fragment onCreate Vod@129517188
+   12-27 20:34:41.621  5417  5417 I CrashReporter: Fragment onStart Vod@129517188
+   12-27 20:34:41.706  5417  5417 I CrashReporter: Fragment onResume Vod@129517188
+   12-27 20:34:42.504  5417  5472 D TwitchVodUnlock: vsoFor vid=2970076220 subOnly=true
+   12-27 20:34:42.606  5417  5417 I CrashReporter: Started TwitchPlaybackService
+   12-27 20:34:43.121  5417  5472 D TwitchVodUnlock: VOD debloque 2970076220 -> https://d3stzm2eumvgb4.cloudfront.net/46831be35c3d638324eb_kenbogard_318725839842_1798359322/1080p60/index-dvr.m3u8
+
+== 20:34:26-20:34:40 Mynthos v2970060393 (VOD publique), relance
+   log_pub_final.txt : 2610 lignes, 0 erreur(s) (FATAL EXCEPTION|VerifyError|SoLoaderDSONotFound|libreactnative.so|UnsatisfiedLinkError|ANR in|Fatal signal)
+   12-27 20:34:25.383  5118  5118 I CrashReporter: Fragment onCreate Vod@239772823
+   12-27 20:34:25.455  5118  5118 I CrashReporter: Fragment onStart Vod@239772823
+   12-27 20:34:25.505  5118  5118 I CrashReporter: Fragment onResume Vod@239772823
+   12-27 20:34:26.179  5118  5118 I CrashReporter: Started TwitchPlaybackService
+   12-27 20:34:26.378  5118  5162 D TwitchVodUnlock: vsoFor vid=2970060393 subOnly=false
+

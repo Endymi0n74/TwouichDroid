@@ -1,0 +1,32 @@
+TwouichDroid 31.7.0 (com.twouich.droid) - BlueStacks (127.0.0.1:5555) - 27/12/2026 20:58-21:12
+Test du deblocage VOD abonnes sur une 2e chaine : otplol_, VOD archive 2962303269 (18/12, 2 h 56).
+Build final SHA-256 98995850... inchange. Extraits filtres de logcat (sans jeton de session).
+
+Releves (logcat -d complet a chaque fois), tous avec 0 erreur (FATAL EXCEPTION|VerifyError|SoLoaderDSONotFound|libreactnative.so|UnsatisfiedLinkError|ANR in|Fatal signal) :
+  log_otplol.txt   2853 lignes, 0 erreur(s), 2 ligne(s) TwitchVodUnlock : 20:58:44 lancement a froid, avant/apres le hook
+  log_otplol2.txt  3145 lignes, 0 erreur(s), 2 ligne(s) TwitchVodUnlock : 20:59:20 pendant la lecture (compte a rebours, chat replay)
+  log_otplol3.txt  3378 lignes, 0 erreur(s), 2 ligne(s) TwitchVodUnlock : 21:00:05 controles du lecteur, reprise
+  log_otplol4.txt  3719 lignes, 0 erreur(s), 2 ligne(s) TwitchVodUnlock : 21:09:00 plateau de l'emission
+  log_otplol5.txt  3856 lignes, 0 erreur(s), 2 ligne(s) TwitchVodUnlock : 21:10:20 1er glissement (controles deja masques : aucun effet)
+  log_otplol6.txt  3914 lignes, 0 erreur(s), 2 ligne(s) TwitchVodUnlock : 21:11:00 glissement du curseur sur la barre : saut 2 h 02 -> 1 h 08
+  log_otplol7.txt  3965 lignes, 0 erreur     (21:12:09-21:12:15 : position media_session 4183243 -> 4189238 ms, state=3)
+
+Lignes TwitchVodUnlock et cycle de vie du lecteur (identiques dans les 7 releves) :
+  12-27 20:58:45.220  6836  6836 I CrashReporter: Fragment onCreate Vod@114920445
+  12-27 20:58:45.279  6836  6836 I CrashReporter: Fragment onStart Vod@114920445
+  12-27 20:58:45.314  6836  6836 I CrashReporter: Fragment onResume Vod@114920445
+  12-27 20:58:46.233  6836  6836 I CrashReporter: Started TwitchPlaybackService
+  12-27 20:58:46.379  6836  7023 D TwitchVodUnlock: vsoFor vid=2962303269 subOnly=true
+  12-27 20:58:47.163  6836  7023 D TwitchVodUnlock: VOD debloque 2962303269 -> https://d3stzm2eumvgb4.cloudfront.net/01a8bfcadf7162f1ed54_otplol__318696159203_1797618845/720p60/index-dvr.m3u8
+
+media_session (dumpsys media_session, session androidx.media3.session.id.Twitch de com.twouich.droid) :
+  21:09:03  state=PlaybackState {state=3, position=7215081, ...}  metadata: description=otplol_
+  21:09:41  state=3, position=7263006   (tap centre : controles, la lecture continue)
+  21:10:21  state=3, position=7293006   (glissement fait controles masques : pas de saut)
+  21:11:00  state=3, position=7329026   (avant le glissement sur la barre)
+  21:11:05  state=3, position=4120189   (apres glissement : saut de 2 h 02 a 1 h 08, toujours en lecture)
+  21:12:09  state=3, position=4183243   puis 21:12:15 : 4189238 (la lecture avance de 6 s en 6 s)
+
+Captures correspondantes dans preuves/ :
+  20h59 otplol-debloquee (compte a rebours 25:22), 20h59 otplol-chat (24:53 + chat), 21h00 otplol-controles (chaine otplol_ et titre),
+  21h09 otplol-contenu (plateau + chat replay), 21h09 otplol-controles-2h01 (curseur a 2:01:02), 21h11 otplol-apres-saut (1:08:40, question a l'ecran + chat).

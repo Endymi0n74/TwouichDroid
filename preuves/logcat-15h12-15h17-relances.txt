@@ -1,0 +1,51 @@
+Contrôle du 27/12 après 15h12 (BlueStacks emulator-5554, APK corrigé 805904fe…, connecté compte de test)
+
+1) App laissée ouverte 60 s (pid 24864, live Mynthos + chat, preuves/capture-15h11-live-mynthos-avant-relances.png) :
+   logcat -c à 15:12:00, lecture à 15:13:00 -> 39 lignes, aucune erreur.
+   Seuls événements : AudioFlinger, 'A resource failed to call end.' (W System),
+   'Long monitor contention' (W), 'lurk: blocked: ad request requestAd', CastDatabase.
+   pid 24864 toujours vivant après les 60 s.
+
+2) 4 relances à froid (am force-stop puis monkey -p tv.twitch.android.app -c LAUNCHER 1, 30 s d'attente) :
+   - relance 1 : 15:15:15 -> 15:15:45
+   - relance 2 : 15:15:47 -> 15:16:18
+   - relance 3 : 15:16:20 -> 15:16:50
+   - relance 4 : 15:16:53 -> 15:17:23
+   (le lancement par `am start -n .../ViewerLandingActivity` a été refusé : activité non exportée ;
+    les 4 relances ci-dessus passent par l'intent du lanceur.)
+Détail :
+- relance 1 (15:15:15) : pid 27758, 1750 lignes, ViewerLandingActivity au premier plan,
+  ReactNativeJS ~202 lignes dont 'Lurk Twitch: compiled chat bootstrap registered' et
+  'Lurk Twitch: chat consumers installed', 'Running "TwitchRNDiscoveryFeed"'.
+  Les 18 lignes contenant 'libreactnative' sont des lignes D jni_lib_merge normales
+  ('Preparing to register libreactnativeblob_so / libreactnativejni_so / libreactnativejni_common_so'),
+  pas des erreurs.
+- relance 2 (15:15:47) : pid 27993, 1512 lignes, ViewerLandingActivity, feed RN chargé (~205 lignes ReactNativeJS).
+- relance 3 (15:16:20) : pid 28232, 1499 lignes, ViewerLandingActivity, feed RN chargé (~193 lignes ReactNativeJS).
+- relance 4 (15:16:53) : pid 28494, 1516 lignes, ViewerLandingActivity, feed RN chargé (~198 lignes ReactNativeJS).
+
+Recherche dans les 5 journaux (ouverture + 4 relances) :
+  rn-host-prewarm            : 0
+  SoLoaderDSONotFound        : 0
+  libreactnative.so          : 0
+  FATAL EXCEPTION            : 0
+  VerifyError                : 0
+  UnsatisfiedLinkError       : 0
+  ANR in / Fatal signal / has died : 0
+  Seules occurrences 'AndroidRuntime' : 5 par relance = le processus monkey lui-même (uid 2000).
+  Seule occurrence 'CrashReporter' : NON_FATAL Install Error(-6) (mise à jour Play refusée), une par relance, déjà là avant.
+
+État final (15:17) : pid 28494, topResumedActivity = ViewerLandingActivity,
+accueil connecté sur l'onglet Live ('From channels you follow', login compte de test),
+preuves/capture-15h17-accueil-connecte-relance4.png.
+
+Remarque : les lignes 'Lurk Twitch: chat consumers installed' n'apparaissent qu'à la relance 1,
+pas aux relances 2-4 ; le feed React Native se charge quand même dans les 4 cas.
+Aucune ligne 'rn-host-prewarm' n'apparaît, même sans erreur : aucune trace ne montre que ce chemin a été déclenché
+pendant ces relances.
+
+Extraits bruts (relance 4 ; journaux complets dans /tmp/rncheck/relance-1..4.txt et log-ouvert.txt, non conservés) :
+12-27 15:16:53.913 28494 28594 I ReactNativeJS: Running "TwitchRNDiscoveryFeed"
+12-27 15:16:54.043   579   596 I ActivityTaskManager: Displayed tv.twitch.android.app/tv.twitch.android.feature.viewer.landing.ViewerLandingActivity: +1s20ms
+  (relance 1) 12-27 15:15:15.163 27758 27831 D jni_lib_merge: Preparing to register libreactnativejni_so.  onload_func: 0x400021957c58
+  (relance 1) 12-27 15:15:15.678 27758 27897 I ReactNativeJS: Lurk Twitch: chat consumers installed

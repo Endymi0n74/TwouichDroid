@@ -1,0 +1,51 @@
+Contrôle du 27/12 vers 15:29–15:34 (BlueStacks emulator-5554, APK corrigé 805904fe…, connecté compte de test)
+But : déclencher le préchauffage rn-host-prewarm et voir si le crash libreactnative.so revient.
+
+Comment le préchauffage est déclenché (smali) :
+  ue1 (tâche de démarrage) -> pour chaque y6w : prewarmIfEnabled(Application)
+  -> TwitchRNFeedPrewarmer : si l'expérience s160.c() est vraie -> TwitchRNHost.prewarm(ctx)
+  -> TwitchRNHost$prewarm$2 : start() du ReactHost ; puis TwitchRNFeedPreloadHolder.startPreload()
+  Le préchauffage n'écrit rien dans le logcat quand il réussit.
+Observation directe utilisée : le thread qui exécute le préchauffage s'appelle « rn-host-prewarm »
+(visible avant le correctif dans le crash). Ses noms de threads sont lisibles via /proc/<pid>/task/*/comm
+(uid shell). Un script sur l'appareil (/data/local/tmp/scan.sh) relit ces noms toutes les 0,1 s pendant 15 s
+après chaque lancement et note aussi le thread « preload-holder ».
+
+1) 6 lancements à froid (am force-stop puis monkey launcher, 15 s d'observation chacun) :
+   pid     heure du thread rn-host-prewarm   preload-holder   erreurs(*)   lignes ReactNativeJS
+   29233   15:29:21                          15:29:23          0            202
+   1461    15:29:54                          15:29:55          0            217
+   5998    15:30:12                          15:30:14          0            214
+   9970    15:30:31                          15:30:33          0            217
+   14038   15:30:49                          15:30:51          0            212
+   18119   15:31:08                          15:31:10          0            214
+   -> le thread rn-host-prewarm est apparu 6 fois sur 6, environ 1 s après le lancement,
+      et le feed React Native s'est chargé à chaque fois (« Running "TwitchRNDiscoveryFeed" », 2 occurrences par journal).
+   (*) erreurs = rn-host-prewarm / SoLoaderDSONotFound / FATAL EXCEPTION / VerifyError /
+       libreactnative.so / UnsatisfiedLinkError / ANR in / Fatal signal dans le logcat. 0 partout.
+
+Extraits bruts :
+  (scan pid 29233) TREAD pid=29233 name=rn-host-prewarm t=15:29:21
+  (scan pid 29233) TREAD pid=29233 name=preload-holder t=15:29:23
+  12-27 15:29:21.892 29233 29457 I ReactNativeJS: Running "TwitchRNDiscoveryFeed"
+  12-27 15:29:22.016   579   596 I ActivityTaskManager: Displayed tv.twitch.android.app/tv.twitch.android.feature.viewer.landing.ViewerLandingActivity: +1s408ms
+  (scan pid 18119) TREAD pid=18119 name=rn-host-prewarm t=15:31:08
+  (scan pid 18119) TREAD pid=18119 name=preload-holder t=15:31:10
+
+2) Session de navigation dans l'app (pid 18119, même processus, sans relance), 15:32–15:34 :
+   onglets Suivis / Live / Clips en boucle (plusieurs tours), Parcourir puis Retour, Profil puis Retour,
+   Activité puis Retour, retour sur Accueil, ouverture de la 1re vignette (clip), lien direct twitch://stream/mynthos,
+   retour x2, retour Accueil, onglets Live/Suivis/Live.
+   - Pendant ce temps : 0 erreur (*) dans le logcat (2 journaux : 2445 et 4266 lignes ; 47 et 256 lignes ReactNativeJS).
+   - Le thread preload-holder réapparaît à 15:31:39 et 15:33:36 pendant la navigation ; rn-host-prewarm, lui,
+     n'apparaît qu'une fois par processus (au lancement à froid), ce qui est normal (démarrage unique).
+   - Un tap sur une vignette a ouvert une pub BlueStacks (« AffiliateWebViewActivity ») qui a lancé le Play Store ;
+     fermé avec Retour, revenu sur Twitch, aucun effet sur l'app (même pid, 0 erreur).
+   - État final 15:34 : pid 18119, ViewerLandingActivity, accueil connecté onglet Live
+     (« From channels you follow », « login: compte de test »). Capture : preuves/capture-15h34-accueil-connecte-apres-prewarm.png.
+   - « Running "TwitchRNDiscoveryFeed" » à 15:34:17 dans ui2.txt après retour sur le feed.
+
+Conclusion : le préchauffage rn-host-prewarm a bien été exécuté 6 fois (thread vu 6/6) et le crash
+libreactnative.so n'est pas revenu (0 erreur sur les 8 journaux, 6 lancements à froid + 2 sessions de navigation).
+Journaux bruts laissés dans /tmp/prewarm (temporaire, non versionné) : cold1.txt, froid1..5.txt, ui.txt, ui2.txt,
+scan1..5.out, scan_ui.out, scan_ui2.out.

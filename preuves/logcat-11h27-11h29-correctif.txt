@@ -1,0 +1,22 @@
+Extraits logcat (adb -s emulator-5554 logcat -d -v time), 27/12/2026, après installation de l'APK corrigé
+(adb install -r à 11:27:39, pid 24864). Lignes recopiées telles quelles (tronquées à 180 caractères).
+
+--- Lancement de l'app (11:27:45 - 11:27:47) : chargement des libs React Native + Home RN ---
+12-27 11:27:45.370 D/jni_lib_merge(24864): Preparing to register libreactnativeblob_so.  onload_func: 0x40002194bc54
+12-27 11:27:45.371 D/jni_lib_merge(24864): Preparing to register libreactnativejni_so.  onload_func: 0x400021957c58
+12-27 11:27:45.371 D/jni_lib_merge(24864): Preparing to register libreactnativejni_common_so.  onload_func: 0x40002195ab1c
+12-27 11:27:46.178 I/ReactNativeJS(24864): Lurk Twitch: compiled chat bootstrap registered
+12-27 11:27:46.204 I/ReactNativeJS(24864): Lurk Twitch: chat consumers installed
+12-27 11:27:46.356 I/ReactNativeJS(24864): Running "TwitchRNDiscoveryFeed"
+12-27 11:27:47.265 I/ReactNativeJS(24864): Updating props for Surface "TwitchRNDiscoveryFeed" with {"rootTag":1,"initialProps":{"location":"discovery-feed","deviceId":"ee1f3b62cd1844b59ea5882cc3e96e3a","subfeedTab":"live
+12-27 11:27:47.292 I/ReactNativeJS(24864): '[root]', 'latency start feed', ''
+
+--- Contrôles effectués ---
+Vers 11:28 (même session, sans relance) : grep "FATAL EXCEPTION|VerifyError|SoLoader|rn-host-prewarm|AndroidRuntime"
+  -> aucune erreur de l'app ; pid 24864 vivant ; topResumedActivity = ViewerLandingActivity.
+  Capture : preuves/capture-11h28-accueil-connecte.png (accueil connecté "Suivis / Live / Clips").
+Vers 11:29 : ouverture du live Mynthos (am start -a android.intent.action.VIEW -d twitch://stream/mynthos),
+  lecteur vertical + chat ; même pid 24864 ; grep "FATAL|VerifyError|AndroidRuntime|Rejected|invalid branch"
+  -> 0 ligne. Capture : preuves/capture-11h29-live-mynthos-chat.png.
+Buffer logcat (vidé à 11:29:20 environ, relu à 11:30:19) : FATAL EXCEPTION 0, VerifyError 0,
+  SoLoaderDSONotFound 0, "invalid branch" 0, "rn-host-prewarm" 0.

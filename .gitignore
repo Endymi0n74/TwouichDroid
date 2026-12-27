@@ -1,0 +1,7 @@
+# APK (140 Mo) : trop volumineux pour Git, joints aux releases GitHub
+*.apk
+# Clé de signature : reste locale (jamais dans le dépôt public)
+morphe.keystore
+# Divers
+__pycache__/
+*.pyc

@@ -1,0 +1,114 @@
+Contrôle du 27/12 vers 17:39–17:56 (BlueStacks emulator-5554)
+APK : twouichdroid-31.7.0-lurk-1.15.0.apk (140 346 873 o,
+      SHA-256 e8470f272fad70e61bce239e4f101cc9459b6adfb2ab004d0775b9f855ca6060)
+      = Twitch 31.7.0 + Lurk 1.15.0, 51 patches (49 + « Change app name » appName=TwouichDroid
+      + « Clone app » packageName=com.twouich.droid), puis correctifs dex (qv70.emit, TwitchRNHost
+      SoLoader) ; même clé CN=Morphe.
+But : vérifier le renommage (nom affiché TwouichDroid, package com.twouich.droid), l'installation à
+côté de l'ancienne Twitch, la connexion, les réglages Lurk et le préchauffage React Native ;
+noter ce qui ne marche plus.
+
+Build et installation :
+- Morphe Desktop 2.8.0 + lurk-1.15.0.mpp, --options-file twouichdroid-options.json : 51 patches
+  appliqués, 0 échec (patch-result-twouichdroid.json), post-traitement « package name change ».
+- Manifeste de l'APK : 12 occurrences de « com.twouich.droid » (utf-16), 3 restantes de
+  « tv.twitch.android.app » = noms de classes Java (TwitchApplication, TwitchFirebaseProvider,
+  LandingActivity), non renommés (normal : seule l'identité de l'app change).
+- resources.arsc : chaîne app_name = « TwouichDroid ».
+- Comparaison avec l'ancien APK (49 patches) : seuls AndroidManifest.xml et resources.arsc diffèrent ; tous les
+  classes*.dex sont identiques octet pour octet. 6 constantes « tv.twitch.android.app… » restent dans le dex :
+  classes.dex (kg, vb3), classes2.dex (AdEdgeApi), classes6.dex (hjx, u5), classes7.dex (nph) = identifiants
+  d'appareil/pub, « Bundle ID » d'analytics (hjx), en-tête Firebase de Fix notifications (TwitchNotifications.
+  firebaseHeader renvoie tv.twitch.android.app quand fix_notifications est ON) et ComponentName
+  …consumer.TwitchPortalViewTestActivity (u5).
+- adb install : Success. pm list packages : com.twouich.droid, tv.twitch.android.app,
+  com.s0und.s0oundtv (app « Twouich », non touchée). dumpsys package com.twouich.droid :
+  versionName 31.7.0, versionCode 3107006, installé 17:39:52.
+- Tiroir d'apps (capture-twouichdroid-lanceur.png) : icône Lurk « TwouichDroid » à côté de « Twitch ».
+
+Lancements à froid de TwouichDroid (am force-stop puis monkey launcher, 15 s d'observation ; noms de
+threads rn-host-prewarm / preload-holder relus toutes les 0,1 s dans /proc/<pid>/task/*/comm par
+/data/local/tmp/scan_twouich.sh) :
+
+   pid     heure (Displayed)   rn-host-prewarm   preload-holder   lignes ReactNativeJS   erreurs(*)   lignes journal
+   32450   17:40:28             non observé(1)    non observé     0                      0            2024
+   564     17:41:04             absent            absent          0                      0            1459
+   4979    17:43:23             absent            absent          0                      0            1603
+   9323    17:51:32             absent            absent          0                      0            1649
+   16444   17:54:31             absent            absent          0                      0            1598
+   20113   17:54:50             absent            absent          0                      0            1601
+   (1) pas de sondage sur le 1er lancement (script pas encore poussé) ; son journal ne contient aucune
+       ligne ReactNativeJS.
+   -> 0 thread rn-host-prewarm, 0 thread preload-holder, 0 ligne ReactNativeJS sur les 6 lancements.
+      L'accueil est le feed natif en invité (onglets Live / Clips ; bas : Accueil / Parcourir / Créer /
+      Activité / Connexion) ; pas d'onglet Suivis puisque déconnecté.
+   (*) erreurs = rn-host-prewarm / SoLoaderDSONotFound / FATAL EXCEPTION / VerifyError /
+       libreactnative.so / UnsatisfiedLinkError / ANR in / Fatal signal dans le logcat. 0 partout.
+
+Comparaison, ancienne app connectée (tv.twitch.android.app, lancement à froid à 17:51, pid 12771) :
+   thread preload-holder vu à 17:51:53 ; 216 lignes ReactNativeJS ; « Running "TwitchRNDiscoveryFeed" »
+   à 17:51:52 ; 0 erreur (*) (1539 lignes). Le thread rn-host-prewarm n'a pas été revu sur ce
+   lancement (preload-holder vu). -> le feed React Native se charge dans l'ancienne app connectée, pas
+   dans TwouichDroid déconnecté. L'ancienne app est intacte à 17:51 (session compte de test connectée ; elle
+   sera désinstallée à 18:12, voir « Changement d'état » plus bas).
+
+Connexion (TwouichDroid) :
+- Onglet Connexion : « Rejoignez des millions de viewers », boutons Connexion / S'inscrire.
+- Connexion -> LoginActivity « Se connecter à Twitch » : Identifiant, Mot de passe, Se connecter,
+  « Continuer avec Google / Amazon / Apple » ; message « Nous n'avons pas pu trouver de compte Google
+  éligible sur cet appareil. » Fenêtre marquée SECURE (capture d'écran noire) ; texte lu dans l'arbre
+  d'accessibilité (ui-twouichdroid-connexion.xml).
+- Connexion au compte non tentée : nouvelle app = pas de session reprise, pas d'identifiants.
+- Mode invité : accueil Live/Clips chargé (capture-twouichdroid-accueil-invite.png) ; page de JLTomy
+  ouverte (aperçu live, capture-twouichdroid-live-invite.png) ; 0 erreur.
+- Lien twitch://stream/mynthos : sélecteur « Ouvrir avec » (Twitch, TwouichDroid, Une seule fois,
+  Toujours) car les deux apps répondent (capture-twouichdroid-choix-lien.png) ;
+  cmd package resolve-activity -> ResolverActivity. Même chose pour https://twitch.tv/mynthos.
+  TwouichDroid choisi (« Une seule fois ») -> chaîne Mynthos ouverte dans com.twouich.droid
+  (même pid 4979, 0 erreur).
+- Après désinstallation de l'ancienne Twitch (voir plus bas), 18:20 : resolve-activity pour
+  twitch://stream/mynthos -> com.twouich.droid/tv.twitch.android.app.core.LandingActivity (isDefault=true) ;
+  am start -a android.intent.action.VIEW -d twitch://stream/mynthos -> pas de sélecteur, ViewerLandingActivity
+  de com.twouich.droid (chaîne Mynthos, capture-twouichdroid-lien-direct-mynthos.png), 0 erreur.
+  https://twitch.tv/mynthos (BROWSABLE) -> encore ResolverActivity (navigateur / TwouichDroid).
+
+Réglages Lurk (TwouichDroid) :
+- Connexion -> roue crantée (haut droite, [642,48][714,120]) -> Paramètres -> ligne Lurk ->
+  « Lurk settings », « v1.15.0 · Twitch 31.7.0 » (capture-twouichdroid-lurk-settings.png).
+  Recherche : « VOD » -> VOD chapters (ON), VOD skip interval « Twitch's default (-10 s, +30 s) »,
+  Chat appearance (ON) (capture-twouichdroid-lurk-recherche-vod.png).
+- Interrupteurs relevés pendant le défilement (48 switches vus) :
+  ON : Block client ads, Block cookie notice, Block display ads, Clean share links, Disable analytics,
+       Fix stuck start screen, Hide Bits tipping, Hide Clip button, Hide Hype Train, Hide Share button,
+       Hide Stories, Hide leaderboards, Hide subscription upsells, Hide watch streaks, Avoid stitched
+       ads, Mute stitched ads, No autoplay of the next video, No feed autoplay, Refresh stream,
+       Also by long-pressing the video, Chat appearance, Chat keywords, Highlight mentions,
+       Ignore chat clears, VOD chapters (via recherche).
+  OFF : Pause Lurk, Hide Cast button, Hide Continue watching, Hide celebrations, Tablet layout,
+        Navigation rail in portrait, Force landscape, Latency badge, Normal latency, 7TV emotes,
+        Anonymous chat, Auto-claim Drops, Auto-claim channel points, BetterTTV emotes, Vibrate on
+        highlights, Chatterino badges, Emote and badge info, Emotes as text, Emotes in the picker,
+        FrankerFaceZ badges, FrankerFaceZ emotes, Hide badges, Pronouns, Debug logging.
+- Ce sont les valeurs d'une installation neuve : les réglages de l'ancienne app (7TV/BTTV/FFZ ON)
+  ne sont pas repris.
+
+Raccourci : ShortcutManager contient pour com.twouich.droid le raccourci id=lurk_settings (labels
+Lurk / Lurk settings, cible io.github.jordanwoodson.extension.shared.settings.SettingsActivity).
+Le lanceur BlueStacks n'affiche au appui long que Info / Raccourci de bureau / Désinstaller :
+pas lancé depuis l'icône.
+
+Changement d'état à 18:12 (pas une de mes commandes) :
+- À 18:12:30, com.android.packageinstaller.UninstallerActivity passe au premier plan, interaction
+  tactile à 18:12:31.222 ; am_kill [0,12771,tv.twitch.android.app,900,stop tv.twitch.android.app
+  due to deletePackageX] à 18:12:31.385 (journal d'événements). tv.twitch.android.app n'est plus
+  installée (pm list packages -u ne la liste plus ; sa session compte de test est perdue).
+- Tiroir d'apps à 18:20 : Twouich + TwouichDroid seulement
+  (capture-twouichdroid-lanceur-apres-desinstallation.png). pm list packages -3 :
+  com.twouich.droid, com.s0und.s0oundtv.
+
+Journaux bruts laissés dans /tmp/twouich-build (temporaire, non versionné) : log1..6.txt,
+scan2..6.out, log_old.txt, scan_old.out, log_stream.txt, log_clips.txt, login_log.txt, ui_*.xml.
+Script de sondage : /data/local/tmp/scan_twouich.sh.
+État final (18:22) : TwouichDroid (pid 20113) laissée ouverte sur LoginActivity « Se connecter à Twitch »
+(formulaire affiché : Identifiant, Mot de passe, Se connecter, Continuer avec Google / Amazon / Apple),
+0 plantage dans le tampon crash, 0 erreur (*) depuis la relance, en attente d'une connexion par l'utilisateur.

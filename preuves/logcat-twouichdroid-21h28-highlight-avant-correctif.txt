@@ -1,0 +1,23 @@
+TwouichDroid 31.7.0 (com.twouich.droid) - BlueStacks (127.0.0.1:5555) - 27/12/2026 21:28-21:29
+Highlight abonnes kenbogard 2964005405 ('MON KIZUNA EST MALADE', 15:08) AVANT le correctif highlight (build 98995850...).
+Le correctif de l'epoque ne construisait qu'un flux 'Source' chunked : .../chunked/highlight-2964005405.m3u8 (source 2560x1440).
+Extrait filtre de logcat (sans jeton de session).
+
+log_hl2.txt : 5769 lignes, 0 erreur(s) crash, 250 ligne(s) AmazonIVS 'error', 2 ligne(s) TwitchVodUnlock
+
+Lignes TwitchVodUnlock / lecteur :
+  12-27 21:28:14.147  8347  8347 I CrashReporter: Fragment onCreate Vod@221013185
+  12-27 21:28:14.221  8347  8347 I CrashReporter: Fragment onStart Vod@221013185
+  12-27 21:28:14.266  8347  8347 I CrashReporter: Fragment onResume Vod@221013185
+  12-27 21:28:15.236  8347  8347 I CrashReporter: Started TwitchPlaybackService
+  12-27 21:28:15.413  8347  8454 D TwitchVodUnlock: vsoFor vid=2964005405 subOnly=true
+  12-27 21:28:15.731  8347  8454 D TwitchVodUnlock: VOD debloque 2964005405 -> https://d3stzm2eumvgb4.cloudfront.net/6ac6d59c1ce876b9dd9d_kenbogard_22237287007_3170795295/chunked/highlight-2964005405.m3u8
+
+Erreur du lecteur Amazon IVS (repetee pendant ~2 min, une par tentative de lecture) :
+  12-27 21:28:15.868  8347  8622 E AmazonIVS: Player stopping playback - error Decode:2 (ErrorNotSupported code 0 - Resolution 2560x1440not decodeable)
+  12-27 21:28:15.874  8347  8622 E AmazonIVS: Player stopping playback - error Decode:2 (ErrorNotSupported code 0 - Resolution 2560x1440not decodeable)
+  12-27 21:28:16.018  8347  8622 E AmazonIVS: Player stopping playback - error Decode:2 (ErrorNotSupported code 0 - Resolution 2560x1440not decodeable)
+  ... (250 lignes identiques au total)
+
+media_session a 21:28:26 et 21:29:07 : state=2 (pause), position=0, speed=0.0, description=kenbogard.
+Capture : preuves/capture-twouichdroid-21h28-highlight-abonnes-avant-correctif-image-figee.png (image figee, chat vide).

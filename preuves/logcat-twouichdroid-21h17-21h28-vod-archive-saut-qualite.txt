@@ -1,0 +1,46 @@
+TwouichDroid 31.7.0 (com.twouich.droid) - BlueStacks (127.0.0.1:5555) - 27/12/2026 21:17-21:28
+Sauts et changement de qualite sur la VOD archive abonnes otplol_ 2962303269 (debloquee ; build 98995850...,
+chemin manifeste des archives identique au build suivant f5582d65... ; +30 et options re-verifies sur f5582d65 a 21:42).
+Extraits filtres de logcat (sans jeton de session). Les positions, debits et etats d'interface cites plus bas
+proviennent de releves dumpsys media_session, /sys/class/net/eth0/statistics/rx_bytes et uiautomator dump non
+archives tels quels ; ils sont transcrits ici.
+
+Releves logcat -d complets, tous avec 0 erreur (FATAL EXCEPTION|VerifyError|SoLoaderDSONotFound|libreactnative.so|UnsatisfiedLinkError|ANR in|Fatal signal) et 0 erreur AmazonIVS :
+  log_qlty.txt    4499 lignes, 0 erreur(s), 0 erreur(s) AmazonIVS, 2 ligne(s) TwitchVodUnlock : 21:21:0x apres 1er reglage qualite (Options)
+  log_qlty2.txt   4720 lignes, 0 erreur(s), 0 erreur(s) AmazonIVS, 4 ligne(s) TwitchVodUnlock : 21:23:49 apres application 480p30
+  log_qlty3.txt   5228 lignes, 0 erreur(s), 0 erreur(s) AmazonIVS, 4 ligne(s) TwitchVodUnlock : 21:27:48 apres application 720p60
+
+Lignes TwitchVodUnlock / lecteur (identiques dans les 3 releves) :
+  12-27 20:58:45.220  6836  6836 I CrashReporter: Fragment onCreate Vod@114920445
+  12-27 20:58:45.279  6836  6836 I CrashReporter: Fragment onStart Vod@114920445
+  12-27 20:58:45.314  6836  6836 I CrashReporter: Fragment onResume Vod@114920445
+  12-27 20:58:46.233  6836  6836 I CrashReporter: Started TwitchPlaybackService
+  12-27 20:58:46.379  6836  7023 D TwitchVodUnlock: vsoFor vid=2962303269 subOnly=true
+  12-27 20:58:47.163  6836  7023 D TwitchVodUnlock: VOD debloque 2962303269 -> https://d3stzm2eumvgb4.cloudfront.net/01a8bfcadf7162f1ed54_otplol__318696159203_1797618845/720p60/index-dvr.m3u8
+
+Dans log_qlty2.txt, deux lignes de plus a 21:23:46.271 (application de 480p30) : vsoFor vid=2962303269 subOnly=true puis
+VOD debloque .../720p60/index-dvr.m3u8 dans la meme milliseconde (manifeste resservi par le cache memoire, pas de nouvelle
+requete GQL/CDN). Aucune autre ligne TwitchVodUnlock dans log_qlty3.txt (application de 720p60).
+Aucune erreur du lecteur AmazonIVS dans les 3 releves ; aucune ligne de journal pour un changement de qualite (verifie par media_session et debit).
+
+media_session (dumpsys media_session, session androidx.media3.session.id.Twitch, uid 10096, description=otplol_) :
+  avant : 21:09:41 pos=7263006 (2:01:03) ; 21:10:21 pos=7293006 (glissement controles masques : aucun effet)
+  21:11:00 pos=7329026 -> 21:11:05 pos=4120189 : glissement du curseur sur la barre de progression (controles ouverts) = saut 2:01 -> 1:08, state=3
+  21:12:15 pos=4189238 (la lecture continue ; +6 s en 6 s)
+  21:18:01 pos=4534453 -> 21:18:04 pos=4528001 : bouton -10 s (baisse d'environ 10 s, state=3)
+  21:18:23 pos=4547347 -> 21:18:26 pos=4579646 : bouton +30 s (+32 299 ms en 3 s, state=3)
+  21:19:40..21:20:14 : double-tap simule (2 input tap cote droit puis cote gauche, controles masques) : +3 012 ms en 3 s, +3 008 ms en 3 s -> aucun saut
+  (non concluant : taps adb simules, pas un vrai double-tap)
+  21:20-21:24 : Options -> 480p30 -> Appliquer : Options rouverte, ligne 480p30 cochee (uiautomator dump, non archive) ; state=3
+  21:24:53-21:25:57 : debit mesure eth0 480p30 : 1 630 kbit/s sur 30 s (state=3, pos 4900305 -> 5028634)
+  21:26:14 -> 21:26:52 : Options -> 160p30 -> Appliquer : 307 kbit/s sur 30 s (state=3, pos 5052329 -> 5082326)
+  21:27:09 -> 21:27:48 : Options -> 720p60 -> Appliquer : 3 684 kbit/s sur 30 s (state=3, pos 5108919 -> 5138968)
+  (debits eth0 = trafic recu total de BlueStacks, en kbit/s ; BANDWIDTH du manifeste : 160p30 250 361, 480p30 1 346 122, 720p60 3 249 571)
+
+Verification sur le build f5582d65 (21:41:53-21:42:18) : Options de l'archive otplol_ = Auto (selectionnee), 720p60, 480p30,
+  360p30, 160p30, Audio uniquement ; bouton +30 : 5 173 670 -> 5 206 000 ms (state=3) ; 0 erreur, 0 erreur AmazonIVS
+  (log_v2_arch.txt, 3227 lignes).
+
+Captures dans preuves/ : 21h17 vod-archive-controles (1:15:11 ; barre 0:00-2:56:47), 21h20 vod-archive-options-qualite (Auto coche, 720p60,
+  480p30, 360p30, 160p30, Audio uniquement), 21h20 vod-archive-options-480p30-coche, 21h26 vod-archive-160p30 (image floue),
+  21h27 vod-archive-options-720p60, 21h27 vod-archive-720p60 (image nette), 21h11 vod-abonnes-otplol-apres-saut (1:08:40, question a l'ecran).

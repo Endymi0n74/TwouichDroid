@@ -1,0 +1,189 @@
+[
+    {
+        "meta": {
+            "created_at": "2026-12-27T16:32:26.383213500Z",
+            "source": "lurk-1.15.0.mpp",
+            "sha256": "d9386fb8e73f768fdce945d63d47defcb692934713f2b13548fddbb0c475baf3"
+        },
+        "patches": {
+            "Watch without signing in": {
+                "enabled": true
+            },
+            "Avoid stitched ads": {
+                "enabled": true
+            },
+            "Block client ads": {
+                "enabled": true
+            },
+            "Block display ads": {
+                "enabled": true
+            },
+            "Mute stitched ads": {
+                "enabled": true
+            },
+            "Playlist proxy": {
+                "enabled": false,
+                "options": {
+                    "proxyUrl": ""
+                }
+            },
+            "Disable analytics": {
+                "enabled": true
+            },
+            "Change app name": {
+                "enabled": true,
+                "options": {
+                    "appName": "TwouichDroid"
+                }
+            },
+            "Third-party badges": {
+                "enabled": true
+            },
+            "Anonymous chat": {
+                "enabled": true
+            },
+            "Auto-claim channel points": {
+                "enabled": true
+            },
+            "Auto-claim Drops": {
+                "enabled": true
+            },
+            "Chat appearance": {
+                "enabled": true
+            },
+            "Chat keywords": {
+                "enabled": true
+            },
+            "Chat timestamps": {
+                "enabled": true
+            },
+            "Compact chat": {
+                "enabled": true
+            },
+            "Highlight first-time chatters": {
+                "enabled": true
+            },
+            "Emote and badge info": {
+                "enabled": true
+            },
+            "Show deleted messages": {
+                "enabled": true
+            },
+            "Clip download": {
+                "enabled": true
+            },
+            "Hide Clips": {
+                "enabled": false
+            },
+            "Clone app": {
+                "enabled": true,
+                "options": {
+                    "packageName": "com.twouich.droid"
+                }
+            },
+            "Block cookie notice": {
+                "enabled": true
+            },
+            "Third-party emotes": {
+                "enabled": true
+            },
+            "Hide chat highlights": {
+                "enabled": true
+            },
+            "Hide Home sections": {
+                "enabled": true
+            },
+            "Lurk icon": {
+                "enabled": true
+            },
+            "Force ExoPlayer": {
+                "enabled": true
+            },
+            "Navigation bar position": {
+                "enabled": true
+            },
+            "Tablet layout": {
+                "enabled": true
+            },
+            "Clean share links": {
+                "enabled": true
+            },
+            "Hide mature content warning": {
+                "enabled": true
+            },
+            "Default startup tab": {
+                "enabled": true
+            },
+            "Fix notifications": {
+                "enabled": true
+            },
+            "Chat overlay": {
+                "enabled": true
+            },
+            "Remove tracking permissions": {
+                "enabled": true
+            },
+            "Background audio": {
+                "enabled": true
+            },
+            "Default video quality": {
+                "enabled": false,
+                "options": {
+                    "quality": "1"
+                }
+            },
+            "Disable autoplay": {
+                "enabled": true,
+                "options": {
+                    "feedPreviews": true,
+                    "nextVideo": true
+                }
+            },
+            "Show video stats": {
+                "enabled": true
+            },
+            "Fill screen": {
+                "enabled": true
+            },
+            "Force landscape": {
+                "enabled": true
+            },
+            "Hide player buttons": {
+                "enabled": true
+            },
+            "Latency badge": {
+                "enabled": true
+            },
+            "Normal latency": {
+                "enabled": true
+            },
+            "Player gestures": {
+                "enabled": true
+            },
+            "Refresh stream": {
+                "enabled": true
+            },
+            "Sleep timer": {
+                "enabled": true
+            },
+            "Fix stuck start screen": {
+                "enabled": true
+            },
+            "Use native player": {
+                "enabled": true
+            },
+            "AMOLED black": {
+                "enabled": true
+            },
+            "Hide Bits tipping": {
+                "enabled": true
+            },
+            "Hide subscription upsells": {
+                "enabled": true
+            },
+            "VOD chapters": {
+                "enabled": true
+            }
+        }
+    }
+]

@@ -1,0 +1,31 @@
+TwouichDroid 31.7.0 (com.twouich.droid) - BlueStacks (127.0.0.1:5555, SM-G998B / Android 13) - 27/12/2026
+Extraits filtres de logcat (les journaux bruts contiennent le jeton de session de l'utilisateur : non copies).
+
+== 19:22:48-19:22:55 lancement a froid, connecte (compte compte de test, session ouverte par l'utilisateur vers 18:43 ; build 17:39, avant le deblocage VOD)
+   log_connected_cold.txt : 1973 lignes, 199 lignes ReactNativeJS, 0 erreur(s) (FATAL EXCEPTION|VerifyError|SoLoaderDSONotFound|libreactnative.so|UnsatisfiedLinkError|ANR in|Fatal signal)
+   Threads vus par /data/local/tmp/scan_twouich.sh (lecture /proc/<pid>/task/*/comm) : rn-host-prewarm a 19:22:48, preload-holder a 19:22:52.
+   12-27 19:22:49.741 25650 25886 I ReactNativeJS: Lurk Twitch: compiled chat bootstrap registered
+   12-27 19:22:49.781 25650 25886 I ReactNativeJS: Lurk Twitch: chat consumers installed
+   12-27 19:22:49.991 25650 25886 I ReactNativeJS: Running "TwitchRNDiscoveryFeed"
+
+== 19:23:40-19:23:54 VOD publique Mynthos v2970060393 (twitch://video/v2970060393, lecture OK, chat replay OK)
+   log_vod1.txt : 2076 lignes, 0 erreur(s)
+   12-27 19:23:40.474 25650 29081 D AmazonIVS: Amazon IVS Player SDK 1.57.0-rc.2
+   12-27 19:23:40.522 25650 25650 I CrashReporter: Fragment onCreate Vod@70542160
+   12-27 19:23:41.119 25650 25650 I CrashReporter: Fragment onStart Vod@70542160
+   12-27 19:23:41.126 25650 25650 I CrashReporter: Fragment onResume Vod@70542160
+   12-27 19:23:41.209 25650 29104 D AmazonIVS: Amazon IVS Player SDK 1.57.0-rc.2
+   12-27 19:23:41.567 25650 29132 D AmazonIVS: Amazon IVS Player SDK 1.57.0-rc.2
+   12-27 19:23:41.610 25650 25650 I CrashReporter: Started TwitchPlaybackService
+
+== 19:31 VOD reservee aux abonnes kenbogard v2970076220 (twitch://video/v2970076220) AVANT le correctif : ecran « Cette video est reservee aux abonnes » (capture 19h31)
+   log_ken.txt : 914 lignes, 0 erreur(s), 0 ligne TwitchVodUnlock (le build installe etait celui de 17:39)
+   12-27 19:31:19.799 25650 25650 I CrashReporter: Fragment onPause Vod@70542160
+   12-27 19:31:20.437 25650 25650 I CrashReporter: Fragment onStop Vod@70542160
+   12-27 19:31:20.441 25650 29406 D AmazonIVS: Amazon IVS Player SDK 1.57.0-rc.2
+   12-27 19:31:20.484 25650 25650 I CrashReporter: Fragment onCreate Vod@210477686
+   12-27 19:31:21.045 25650 25650 I CrashReporter: Fragment onStart Vod@210477686
+   12-27 19:31:21.252 25650 25650 I CrashReporter: Fragment onDestroy Vod@70542160
+   12-27 19:31:21.256 25650 25650 I CrashReporter: Fragment onResume Vod@210477686
+   12-27 19:31:21.319 25650 29420 D AmazonIVS: Amazon IVS Player SDK 1.57.0-rc.2
+   12-27 19:31:21.747 25650 25650 I CrashReporter: Started TwitchPlaybackService

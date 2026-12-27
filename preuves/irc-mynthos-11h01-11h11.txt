@@ -1,0 +1,12 @@
+# Scan IRC anonyme irc.chat.twitch.tv:6697 sur #mynthos, 27/12/2026 (extrait : en-tete + lignes HIT)
+uid 28585164
+emotes 7tv=714 bttv=49 ffz=29
+HIT 11:01:07 Ithendyr :: Lumière... s'il se retrouve bloqué car il a plus de batterie on va se marrer KEKW  ==> KEKW[ffz]  | native_emotes=-
+HIT 11:01:38 bibicloud :: pugPls dancer  ==> pugPls[bttv] dancer[7tv]  | native_emotes=-
+HIT 11:01:57 MrPOC :: @FlatulanceFlammes HUH  ==> HUH[7tv]  | native_emotes=-
+HIT 11:02:11 00Ante00 :: Phase 1/5, ptn  ==> ptn[7tv]  | native_emotes=-
+HIT 11:02:30 00Ante00 :: KEKW  ==> KEKW[ffz]  | native_emotes=-
+HIT 11:02:31 Keiz_o :: OMG UN CRAYON  ==> OMG[7tv]  | native_emotes=-
+HIT 11:02:32 Erredius :: c'est quoi cette bouteille de lait ?  ==> ?[7tv]  | native_emotes=-
+HIT 11:03:04 00Ante00 :: Tu peux pas mettre des bouteilles dans la porte pour gagner de la place ?  ==> ?[7tv]  | native_emotes=-
+HIT 11:03:09 Ithendyr :: Faut faire des graines de la pasteque ?  ==> ?[7tv]  | native_emotes=-
