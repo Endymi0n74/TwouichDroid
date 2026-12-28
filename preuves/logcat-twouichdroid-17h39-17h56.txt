@@ -49,7 +49,7 @@ Comparaison, ancienne app connectée (tv.twitch.android.app, lancement à froid 
    thread preload-holder vu à 17:51:53 ; 216 lignes ReactNativeJS ; « Running "TwitchRNDiscoveryFeed" »
    à 17:51:52 ; 0 erreur (*) (1539 lignes). Le thread rn-host-prewarm n'a pas été revu sur ce
    lancement (preload-holder vu). -> le feed React Native se charge dans l'ancienne app connectée, pas
-   dans TwouichDroid déconnecté. L'ancienne app est intacte à 17:51 (session compte de test connectée ; elle
+   dans TwouichDroid déconnecté. L'ancienne app est intacte à 17:51 (session du compte de test connectée ; elle
    sera désinstallée à 18:12, voir « Changement d'état » plus bas).
 
 Connexion (TwouichDroid) :
@@ -101,7 +101,7 @@ Changement d'état à 18:12 (pas une de mes commandes) :
 - À 18:12:30, com.android.packageinstaller.UninstallerActivity passe au premier plan, interaction
   tactile à 18:12:31.222 ; am_kill [0,12771,tv.twitch.android.app,900,stop tv.twitch.android.app
   due to deletePackageX] à 18:12:31.385 (journal d'événements). tv.twitch.android.app n'est plus
-  installée (pm list packages -u ne la liste plus ; sa session compte de test est perdue).
+  installée (pm list packages -u ne la liste plus ; sa session est perdue).
 - Tiroir d'apps à 18:20 : Twouich + TwouichDroid seulement
   (capture-twouichdroid-lanceur-apres-desinstallation.png). pm list packages -3 :
   com.twouich.droid, com.s0und.s0oundtv.

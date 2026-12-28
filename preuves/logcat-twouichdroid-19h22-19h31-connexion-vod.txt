@@ -1,7 +1,7 @@
 TwouichDroid 31.7.0 (com.twouich.droid) - BlueStacks (127.0.0.1:5555, SM-G998B / Android 13) - 27/12/2026
 Extraits filtres de logcat (les journaux bruts contiennent le jeton de session de l'utilisateur : non copies).
 
-== 19:22:48-19:22:55 lancement a froid, connecte (compte compte de test, session ouverte par l'utilisateur vers 18:43 ; build 17:39, avant le deblocage VOD)
+== 19:22:48-19:22:55 lancement a froid, connecte (compte de test, session ouverte par l'utilisateur vers 18:43 ; build 17:39, avant le deblocage VOD)
    log_connected_cold.txt : 1973 lignes, 199 lignes ReactNativeJS, 0 erreur(s) (FATAL EXCEPTION|VerifyError|SoLoaderDSONotFound|libreactnative.so|UnsatisfiedLinkError|ANR in|Fatal signal)
    Threads vus par /data/local/tmp/scan_twouich.sh (lecture /proc/<pid>/task/*/comm) : rn-host-prewarm a 19:22:48, preload-holder a 19:22:52.
    12-27 19:22:49.741 25650 25886 I ReactNativeJS: Lurk Twitch: compiled chat bootstrap registered
