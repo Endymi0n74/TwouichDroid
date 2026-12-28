@@ -1,4 +1,4 @@
-# TwouichDroid 32.5.0
+# TwouichDroid 1.0.3
 
 Twitch 32.5.0 patché avec Lurk 1.29.2 et twitch-patched 1.6.0-dev.3-lurk.2 (Morphe) + correctifs dex. APK re-signé, package `com.twouich.droid`.
 
