@@ -18,7 +18,7 @@ adb install -r twouichdroid-1.0.3.apk
 
 ## Updating
 
-There is no automatic update: the app is not distributed on the Play Store. At startup, TwouichDroid reads the latest GitHub release and offers to open the download page when a newer version exists. Then install the new APK over the old one (`adb install -r twouichdroid-<version>.apk` or from the downloaded file): same signing key, so no uninstall is needed and data is kept.
+There is no automatic update: the app is not distributed on the Play Store. At startup, TwouichDroid reads the latest GitHub release and offers to open the download page when a newer version exists. This check exists only from 1.0.3 onward: versions 1.0.2 and earlier do not show a dialog, so users on 1.0.2 must install 1.0.3 manually once. Then install the new APK over the old one (`adb install -r twouichdroid-<version>.apk` or from the downloaded file): same signing key, so no uninstall is needed and data is kept.
 
 ## Features
 
