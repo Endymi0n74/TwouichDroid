@@ -6,14 +6,14 @@ Twitch 32.5.0 patché avec Lurk 1.29.2 et twitch-patched 1.6.0-dev.3-lurk.2 (Mor
 
 ## Télécharger
 
-- APK : `twouichdroid-1.0.2.apk` (177 577 245 o)
-- SHA-256 : `d24a0b11b8089200fdb9cf24d023f98c1d7b8aab23dd7ea2629b0cf8b6edfa22`
-- Release : [v1.0.2](../../releases/tag/v1.0.2)
+- APK : `twouichdroid-1.0.3.apk` (177 589 533 o)
+- SHA-256 : `385f8bd3654583feb5c6d1ee8cb8c4c97c5bb7605b9cc8dfa8429da3f143cef7`
+- Release : [v1.0.3](../../releases/tag/v1.0.3)
 
 ## Installation
 
 ```bash
-adb install -r twouichdroid-1.0.2.apk
+adb install -r twouichdroid-1.0.3.apk
 ```
 
 ## Mise à jour
