@@ -7,7 +7,7 @@
 #   JAVAC  javac avec --release 8 (JDK 11+)    defaut : javac du PATH
 #   WORK   dossier de travail (memes outils que apply-fixes.sh ; android.jar API 34 telecharge)
 # Le smali contient le marqueur __TWOUICH_VERSION__ ; apply-fixes.sh le remplace par
-# TWOUICH_VERSION (defaut 1.0.2).
+# TWOUICH_VERSION (defaut 1.0.3).
 set -euo pipefail
 
 JAVA="${JAVA:-C:/Program Files/Zulu/zulu-21/bin/java.exe}"

@@ -38,7 +38,7 @@ BASE_APK=/chemin/twitch-32.5.0.apk ./build.sh
 
 APK d'origine Twitch 32.5.0 requis (versionCode 3205006, arm64).
 Options : Lurk 1.29.2 avec `Avoid stitched ads` désactivé ; twitch-patched avec seul `Block stream ads` activé, sans proxy de secours.
-Version utilisée par le contrôle de mise à jour : `TWOUICH_VERSION` (défaut `1.0.2`), à incrémenter à chaque release.
+Version utilisée par le contrôle de mise à jour : `TWOUICH_VERSION` (défaut `1.0.3`), à incrémenter à chaque release.
 
 ## Crédits
 

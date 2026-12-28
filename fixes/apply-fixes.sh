@@ -14,7 +14,7 @@
 # Puis zipalign + signature v2 avec la meme cle (morphe.keystore).
 #
 # Usage : fixes/apply-fixes.sh <apk-morphe.apk> <apk-sortie.apk>
-#   JAVA, WORK, PYTHON, TWOUICH_VERSION (defaut 1.0.2) surchargeables par l'environnement.
+#   JAVA, WORK, PYTHON, TWOUICH_VERSION (defaut 1.0.3) surchargeables par l'environnement.
 set -euo pipefail
 
 JAVA="${JAVA:-C:/Program Files/Zulu/zulu-21/bin/java.exe}"
@@ -25,7 +25,7 @@ IN_APK="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 OUT_DIR="$(cd "$(dirname "$2")" && pwd)"
 OUT_APK="$OUT_DIR/$(basename "$2")"
 WORK="${WORK:-${TMPDIR:-/tmp}/twouichdroid-32.5.0-build}"
-TWOUICH_VERSION="${TWOUICH_VERSION:-1.0.2}"
+TWOUICH_VERSION="${TWOUICH_VERSION:-1.0.3}"
 case "$TWOUICH_VERSION" in
   ''|*[!0-9.]*) echo "TWOUICH_VERSION invalide : $TWOUICH_VERSION"; exit 1 ;;
 esac
