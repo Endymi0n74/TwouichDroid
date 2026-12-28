@@ -1,5 +1,8 @@
 # APK (140 Mo) : trop volumineux pour Git, joints aux releases GitHub
 *.apk
+# Bundles d'origine (APKMirror .apkm, APKPure .xapk) : jamais commités
+*.apkm
+*.xapk
 # Clé de signature : reste locale (jamais dans le dépôt public)
 morphe.keystore
 # Divers

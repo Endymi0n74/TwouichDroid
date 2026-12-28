@@ -1,10 +1,10 @@
-# Reconstruit l'APK (produit par Morphe) en remplacant des entrees dex (classes2/classes5/classes7.dex) ;
+# Reconstruit l'APK (produit par Morphe) en remplacant des entrees dex (ex. classes2.dex) ;
 # memes entrees, meme ordre, memes dates/compression/attributs que l'APK d'entree.
 # Usage : python rebuild_apk.py <apk entree> <apk sortie> <nom>=<fichier.dex> [<nom>=<fichier.dex> ...]
-#   ex. : rebuild_apk.py in.apk out.apk classes2.dex=fix/classes2_new.dex classes5.dex=fix/classes5_new.dex classes7.dex=fix/classes7_patched.dex
+#   ex. : rebuild_apk.py in.apk out.apk classes2.dex=fix/classes2_new.dex
 import sys, os, zipfile
 
-if len(sys.argv) < 5:
+if len(sys.argv) < 4:
     sys.exit('usage: rebuild_apk.py <apk in> <apk out> <nom>=<fichier.dex> [...]')
 src, dst = sys.argv[1:3]
 rep = {}

@@ -47,7 +47,7 @@
 
     const-string v5, "160p30"
 
-    .line 30
+    .line 31
     filled-new-array/range {v0 .. v5}, [Ljava/lang/String;
 
     move-result-object v0
@@ -58,14 +58,14 @@
 
     new-array v1, v0, [I
 
-    .line 31
+    .line 32
     fill-array-data v1, :array_42
 
     sput-object v1, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->WIDTHS:[I
 
     new-array v1, v0, [I
 
-    .line 32
+    .line 33
     fill-array-data v1, :array_52
 
     sput-object v1, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->HEIGHTS:[I
@@ -82,7 +82,7 @@
 
     const-string v7, "30.000"
 
-    .line 33
+    .line 34
     filled-new-array/range {v2 .. v7}, [Ljava/lang/String;
 
     move-result-object v1
@@ -91,12 +91,12 @@
 
     new-array v0, v0, [I
 
-    .line 34
+    .line 35
     fill-array-data v0, :array_62
 
     sput-object v0, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->BANDWIDTHS:[I
 
-    .line 36
+    .line 37
     new-instance v0, Ljava/util/HashMap;
 
     invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
@@ -139,7 +139,7 @@
 .method private constructor <init>()V
     .registers 1
 
-    .line 38
+    .line 39
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -152,7 +152,7 @@
 
     const/4 v1, 0x0
 
-    .line 192
+    .line 193
     :try_start_2
     new-instance v2, Ljava/net/URL;
 
@@ -168,33 +168,33 @@
 
     const/16 v1, 0x1770
 
-    .line 193
+    .line 194
     :try_start_f
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 194
+    .line 195
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
     const-string v1, "GET"
 
-    .line 195
+    .line 196
     invoke-virtual {p0, v1}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
 
     const-string v1, "User-Agent"
 
     const-string v2, "Mozilla/5.0"
 
-    .line 196
+    .line 197
     invoke-virtual {p0, v1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
     const-string v1, "Range"
 
     const-string v2, "bytes=0-255"
 
-    .line 197
+    .line 198
     invoke-virtual {p0, v1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 198
+    .line 199
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v1
@@ -214,13 +214,13 @@
     :cond_35
     if-eqz p0, :cond_3a
 
-    .line 210
+    .line 211
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_3a
     return v0
 
-    .line 200
+    .line 201
     :cond_3b
     :goto_3b
     :try_start_3b
@@ -228,17 +228,17 @@
 
     move-result-object v1
 
-    .line 201
+    .line 202
     invoke-virtual {v1}, Ljava/io/InputStream;->read()I
 
-    .line 202
+    .line 203
     invoke-virtual {v1}, Ljava/io/InputStream;->close()V
     :try_end_45
     .catchall {:try_start_3b .. :try_end_45} :catchall_4c
 
     if-eqz p0, :cond_4a
 
-    .line 210
+    .line 211
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
 
     :cond_4a
@@ -270,7 +270,7 @@
 
     const-string v1, "{\"query\":\""
 
-    .line 216
+    .line 217
     new-instance v2, Ljava/net/URL;
 
     const-string v3, "https://gql.twitch.tv/gql"
@@ -285,49 +285,49 @@
 
     const/16 v3, 0x1f40
 
-    .line 218
+    .line 219
     :try_start_13
     invoke-virtual {v2, v3}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 219
+    .line 220
     invoke-virtual {v2, v3}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
     const-string v3, "POST"
 
-    .line 220
+    .line 221
     invoke-virtual {v2, v3}, Ljava/net/HttpURLConnection;->setRequestMethod(Ljava/lang/String;)V
 
     const-string v3, "Client-ID"
 
     const-string v4, "kimne78kx3ncx6brgo4mv6wki5h1ko"
 
-    .line 221
+    .line 222
     invoke-virtual {v2, v3, v4}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
     const-string v3, "Content-Type"
 
     const-string v4, "application/json"
 
-    .line 222
+    .line 223
     invoke-virtual {v2, v3, v4}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
     const-string v3, "User-Agent"
 
     const-string v4, "Mozilla/5.0"
 
-    .line 223
+    .line 224
     invoke-virtual {v2, v3, v4}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
     const/4 v3, 0x1
 
-    .line 224
+    .line 225
     invoke-virtual {v2, v3}, Ljava/net/HttpURLConnection;->setDoOutput(Z)V
 
     const-string v3, "\\"
 
     const-string v4, "\\\\"
 
-    .line 225
+    .line 226
     invoke-virtual {p0, v3, v4}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object p0
@@ -340,7 +340,7 @@
 
     move-result-object p0
 
-    .line 226
+    .line 227
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
@@ -363,23 +363,23 @@
 
     move-result-object p0
 
-    .line 227
+    .line 228
     array-length v1, p0
 
     invoke-virtual {v2, v1}, Ljava/net/HttpURLConnection;->setFixedLengthStreamingMode(I)V
 
-    .line 228
+    .line 229
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->getOutputStream()Ljava/io/OutputStream;
 
     move-result-object v1
 
-    .line 229
+    .line 230
     invoke-virtual {v1, p0}, Ljava/io/OutputStream;->write([B)V
 
-    .line 230
+    .line 231
     invoke-virtual {v1}, Ljava/io/OutputStream;->close()V
 
-    .line 231
+    .line 232
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result p0
@@ -390,21 +390,21 @@
 
     if-eq p0, v1, :cond_79
 
-    .line 244
+    .line 245
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
 
     const/4 p0, 0x0
 
     return-object p0
 
-    .line 234
+    .line 235
     :cond_79
     :try_start_79
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object p0
 
-    .line 235
+    .line 236
     new-instance v1, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
@@ -413,7 +413,7 @@
 
     new-array v3, v3, [B
 
-    .line 238
+    .line 239
     :goto_86
     invoke-virtual {p0, v3}, Ljava/io/InputStream;->read([B)I
 
@@ -425,16 +425,16 @@
 
     const/4 v5, 0x0
 
-    .line 239
+    .line 240
     invoke-virtual {v1, v3, v5, v4}, Ljava/io/ByteArrayOutputStream;->write([BII)V
 
     goto :goto_86
 
-    .line 241
+    .line 242
     :cond_92
     invoke-virtual {p0}, Ljava/io/InputStream;->close()V
 
-    .line 242
+    .line 243
     new-instance p0, Ljava/lang/String;
 
     invoke-virtual {v1}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
@@ -445,7 +445,7 @@
     :try_end_9e
     .catchall {:try_start_79 .. :try_end_9e} :catchall_a2
 
-    .line 244
+    .line 245
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
 
     return-object p0
@@ -455,7 +455,7 @@
 
     invoke-virtual {v2}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 245
+    .line 246
     throw p0
 .end method
 
@@ -468,7 +468,7 @@
 
     const-string v1, "\"forbidden\":true"
 
-    .line 101
+    .line 102
     invoke-virtual {p0, v1}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v1
@@ -480,7 +480,7 @@
     :cond_c
     const-string v1, "\"restricted_bitrates\""
 
-    .line 104
+    .line 105
     invoke-virtual {p0, v1}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v1
@@ -492,7 +492,7 @@
     :cond_15
     const/16 v2, 0x5b
 
-    .line 108
+    .line 109
     invoke-virtual {p0, v2, v1}, Ljava/lang/String;->indexOf(II)I
 
     move-result v1
@@ -506,7 +506,7 @@
     :cond_1f
     const/16 v2, 0x5d
 
-    .line 109
+    .line 110
     invoke-virtual {p0, v2, v1}, Ljava/lang/String;->indexOf(II)I
 
     move-result v2
@@ -526,7 +526,7 @@
     :goto_2c
     if-ge v1, v2, :cond_3c
 
-    .line 114
+    .line 115
     invoke-virtual {p0, v1}, Ljava/lang/String;->charAt(I)C
 
     move-result v4
@@ -557,7 +557,7 @@
         }
     .end annotation
 
-    .line 123
+    .line 124
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "query { video(id: \""
@@ -591,7 +591,7 @@
     :cond_1d
     const-string v2, "seekPreviewsURL"
 
-    .line 127
+    .line 128
     invoke-static {v0, v2}, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->stringField(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -605,7 +605,7 @@
 
     const-string v4, "/"
 
-    .line 131
+    .line 132
     invoke-virtual {v2, v3, v4}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
     move-result-object v2
@@ -624,14 +624,14 @@
 
     const-string v3, "broadcastType"
 
-    .line 132
+    .line 133
     invoke-static {v0, v3}, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->stringField(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
     const-string v3, "://"
 
-    .line 133
+    .line 134
     invoke-virtual {v2, v3}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v3
@@ -649,7 +649,7 @@
 
     const/16 v7, 0x2f
 
-    .line 134
+    .line 135
     invoke-virtual {v2, v7, v6}, Ljava/lang/String;->indexOf(II)I
 
     move-result v6
@@ -662,7 +662,7 @@
     :cond_56
     const-string v5, "/storyboards"
 
-    .line 135
+    .line 136
     invoke-virtual {v2, v5, v6}, Ljava/lang/String;->indexOf(Ljava/lang/String;I)I
 
     move-result v5
@@ -679,7 +679,7 @@
     :cond_64
     add-int/lit8 v3, v3, 0x3
 
-    .line 139
+    .line 140
     invoke-virtual {v2, v3, v6}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v3
@@ -688,12 +688,12 @@
 
     add-int/2addr v6, v7
 
-    .line 140
+    .line 141
     invoke-virtual {v2, v6, v5}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 141
+    .line 142
     invoke-virtual {v3}, Ljava/lang/String;->length()I
 
     move-result v5
@@ -724,7 +724,7 @@
 
     const/16 v5, 0x5c
 
-    .line 142
+    .line 143
     invoke-virtual {v3, v5}, Ljava/lang/String;->indexOf(I)I
 
     move-result v6
@@ -747,7 +747,7 @@
 
     goto/16 :goto_1f9
 
-    .line 145
+    .line 146
     :cond_a4
     new-instance v5, Ljava/lang/StringBuilder;
 
@@ -771,7 +771,7 @@
 
     move-result-object v2
 
-    .line 146
+    .line 147
     new-instance v3, Ljava/lang/StringBuilder;
 
     const-string v5, "#EXTM3U\n#EXT-X-TWITCH-INFO:ORIGIN=\"s3\",B=\"false\",REGION=\"EU\",CLUSTER=\"cloudfront_vod\",MANIFEST-CLUSTER=\"cloudfront_vod\"\n"
@@ -782,7 +782,7 @@
 
     if-eqz v0, :cond_d4
 
-    .line 152
+    .line 153
     sget-object v6, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     invoke-virtual {v0, v6}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
@@ -809,7 +809,7 @@
 
     if-eqz v7, :cond_ed
 
-    .line 153
+    .line 154
     new-instance v8, Ljava/lang/StringBuilder;
 
     invoke-direct {v8, v6}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
@@ -834,7 +834,7 @@
     :goto_ef
     move-object v9, v1
 
-    .line 155
+    .line 156
     :goto_f0
     sget-object v10, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->QUALITIES:[Ljava/lang/String;
 
@@ -844,7 +844,7 @@
 
     if-ge v5, v11, :cond_185
 
-    .line 156
+    .line 157
     new-instance v11, Ljava/lang/StringBuilder;
 
     invoke-direct {v11}, Ljava/lang/StringBuilder;-><init>()V
@@ -871,7 +871,7 @@
 
     move-result-object v11
 
-    .line 157
+    .line 158
     invoke-static {v11}, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->exists(Ljava/lang/String;)Z
 
     move-result v13
@@ -888,7 +888,7 @@
     :cond_11c
     const-string v13, "#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\""
 
-    .line 163
+    .line 164
     invoke-virtual {v3, v13}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v13
@@ -913,10 +913,10 @@
 
     const-string v14, "\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH="
 
-    .line 164
+    .line 165
     invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 165
+    .line 166
     sget-object v13, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->BANDWIDTHS:[I
 
     aget v13, v13, v5
@@ -927,7 +927,7 @@
 
     const-string v14, ",CODECS=\"avc1.4D402A,mp4a.40.2\",RESOLUTION="
 
-    .line 166
+    .line 167
     invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v13
@@ -956,7 +956,7 @@
 
     const-string v14, ",VIDEO=\""
 
-    .line 167
+    .line 168
     invoke-virtual {v13, v14}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v13
@@ -983,7 +983,7 @@
 
     invoke-virtual {v10, v12}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 168
+    .line 169
     invoke-virtual {v3, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v10
@@ -998,7 +998,7 @@
     :cond_185
     if-nez v9, :cond_1c7
 
-    .line 171
+    .line 172
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1045,7 +1045,7 @@
 
     move-result-object v9
 
-    .line 172
+    .line 173
     invoke-static {v9}, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->exists(Ljava/lang/String;)Z
 
     move-result p0
@@ -1057,17 +1057,17 @@
     :cond_1bb
     const-string p0, "#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"chunked\",NAME=\"Source\",AUTOSELECT=YES,DEFAULT=YES\n#EXT-X-STREAM-INF:BANDWIDTH=8000000,CODECS=\"avc1.4D402A,mp4a.40.2\",RESOLUTION=1920x1080,VIDEO=\"chunked\",FRAME-RATE=60.000\n"
 
-    .line 176
+    .line 177
     invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 178
+    .line 179
     invoke-virtual {v3, v9}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
     invoke-virtual {p0, v12}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 180
+    .line 181
     :cond_1c7
     new-instance p0, Ljava/lang/StringBuilder;
 
@@ -1091,7 +1091,7 @@
 
     move-result-object p0
 
-    .line 181
+    .line 182
     invoke-static {p0}, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->exists(Ljava/lang/String;)Z
 
     move-result v0
@@ -1100,17 +1100,17 @@
 
     const-string v0, "#EXT-X-MEDIA:TYPE=VIDEO,GROUP-ID=\"audio_only\",NAME=\"Audio Only\",AUTOSELECT=NO,DEFAULT=NO\n#EXT-X-STREAM-INF:BANDWIDTH=209099,CODECS=\"mp4a.40.2\",VIDEO=\"audio_only\"\n"
 
-    .line 182
+    .line 183
     invoke-virtual {v3, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 184
+    .line 185
     invoke-virtual {v3, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object p0
 
     invoke-virtual {p0, v12}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 186
+    .line 187
     :cond_1f0
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1130,7 +1130,7 @@
 .method private static stringField(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .registers 8
 
-    .line 249
+    .line 250
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "\""
@@ -1151,7 +1151,7 @@
 
     move-result-object p1
 
-    .line 250
+    .line 251
     invoke-virtual {p0, p1}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v0
@@ -1162,13 +1162,13 @@
 
     return-object v1
 
-    .line 254
+    .line 255
     :cond_1d
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 255
+    .line 256
     invoke-virtual {p1}, Ljava/lang/String;->length()I
 
     move-result p1
@@ -1182,7 +1182,7 @@
 
     if-ge v0, p1, :cond_75
 
-    .line 256
+    .line 257
     invoke-virtual {p0, v0}, Ljava/lang/String;->charAt(I)C
 
     move-result p1
@@ -1193,14 +1193,14 @@
 
     add-int/lit8 v3, v0, 0x1
 
-    .line 257
+    .line 258
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v4
 
     if-ge v3, v4, :cond_66
 
-    .line 258
+    .line 259
     invoke-virtual {p0, v3}, Ljava/lang/String;->charAt(I)C
 
     move-result p1
@@ -1211,7 +1211,7 @@
 
     add-int/lit8 v4, v0, 0x5
 
-    .line 259
+    .line 260
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v5
@@ -1222,7 +1222,7 @@
 
     add-int/lit8 v0, v0, 0x6
 
-    .line 261
+    .line 262
     :try_start_51
     invoke-virtual {p0, p1, v0}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
@@ -1245,7 +1245,7 @@
 
     goto :goto_72
 
-    .line 266
+    .line 267
     :cond_61
     invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
@@ -1258,14 +1258,14 @@
 
     if-ne p1, v3, :cond_6f
 
-    .line 272
+    .line 273
     invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
     return-object p0
 
-    .line 274
+    .line 275
     :cond_6f
     invoke-virtual {v2, p1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
@@ -1283,7 +1283,7 @@
 
     const-string v0, "/vod/"
 
-    .line 88
+    .line 89
     invoke-virtual {p0, v0}, Ljava/lang/String;->indexOf(Ljava/lang/String;)I
 
     move-result v0
@@ -1299,7 +1299,7 @@
 
     move v2, v0
 
-    .line 94
+    .line 95
     :goto_d
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
@@ -1332,7 +1332,7 @@
 
     goto :goto_2d
 
-    .line 97
+    .line 98
     :cond_29
     invoke-virtual {p0, v0, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
 
@@ -1359,14 +1359,14 @@
 
     goto/16 :goto_112
 
-    .line 51
+    .line 52
     :cond_d
     :try_start_d
     invoke-static {p0}, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->vodIdFromUrl(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 52
+    .line 53
     invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
 
     move-result-object v4
@@ -1389,14 +1389,14 @@
 
     check-cast v4, Ljava/lang/String;
 
-    .line 53
+    .line 54
     invoke-static {v4}, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->isSubOnly(Ljava/lang/String;)Z
 
     move-result v4
 
     const-string v5, "TwitchVodUnlock"
 
-    .line 54
+    .line 55
     new-instance v7, Ljava/lang/StringBuilder;
 
     invoke-direct {v7, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
@@ -1427,7 +1427,7 @@
 
     goto/16 :goto_fc
 
-    .line 59
+    .line 60
     :cond_4c
     sget-object v2, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->CACHE:Ljava/util/Map;
 
@@ -1435,7 +1435,7 @@
     :try_end_4f
     .catchall {:try_start_d .. :try_end_4f} :catchall_fd
 
-    .line 60
+    .line 61
     :try_start_4f
     invoke-interface {v2, p0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
@@ -1443,14 +1443,14 @@
 
     check-cast v4, [Ljava/lang/String;
 
-    .line 61
+    .line 62
     monitor-exit v2
     :try_end_56
     .catchall {:try_start_4f .. :try_end_56} :catchall_f9
 
     if-nez v4, :cond_7a
 
-    .line 63
+    .line 64
     :try_start_58
     invoke-static {p0}, Lio/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock;->resolve(Ljava/lang/String;)[Ljava/lang/String;
 
@@ -1460,7 +1460,7 @@
 
     const-string p1, "TwitchVodUnlock"
 
-    .line 65
+    .line 66
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
@@ -1477,17 +1477,17 @@
 
     return-object v3
 
-    .line 68
+    .line 69
     :cond_71
     monitor-enter v2
     :try_end_72
     .catchall {:try_start_58 .. :try_end_72} :catchall_fd
 
-    .line 69
+    .line 70
     :try_start_72
     invoke-interface {v2, p0, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    .line 70
+    .line 71
     monitor-exit v2
 
     goto :goto_7a
@@ -1502,24 +1502,24 @@
     :try_start_79
     throw p0
 
-    .line 72
+    .line 73
     :cond_7a
     :goto_7a
     aget-object v1, v4, v6
 
     const/4 v2, 0x1
 
-    .line 73
+    .line 74
     aget-object v4, v4, v2
 
-    const-string v5, "hat"
+    const-string v5, "hdt"
 
-    .line 74
+    .line 75
     invoke-static {v5}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v5
 
-    const-string v7, "m"
+    const-string v7, "x"
 
     new-array v8, v2, [Ljava/lang/Class;
 
@@ -1539,9 +1539,9 @@
 
     move-result-object v5
 
-    const-string v7, "rso"
+    const-string v7, "u3o"
 
-    .line 75
+    .line 76
     invoke-static {v7}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v7
@@ -1550,12 +1550,12 @@
 
     new-array v8, v8, [Ljava/lang/Class;
 
-    .line 76
+    .line 77
     const-class v9, Ljava/lang/String;
 
     aput-object v9, v8, v6
 
-    const-string v6, "vgp"
+    const-string v6, "wro"
 
     invoke-static {v6}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
@@ -1585,14 +1585,14 @@
 
     move-result-object p1
 
-    .line 77
+    .line 78
     invoke-virtual {v2, p1}, Ljava/lang/reflect/Constructor;->newInstance([Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p1
 
-    const-string v1, "vso"
+    const-string v1, "y3o"
 
-    .line 78
+    .line 79
     invoke-static {v1}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
     move-result-object v1
@@ -1615,7 +1615,7 @@
 
     const-string v1, "TwitchVodUnlock"
 
-    .line 79
+    .line 80
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
@@ -1647,7 +1647,7 @@
     :catchall_f9
     move-exception p0
 
-    .line 61
+    .line 62
     :try_start_fa
     monitor-exit v2
     :try_end_fb
@@ -1667,7 +1667,7 @@
 
     const-string p1, "TwitchVodUnlock"
 
-    .line 82
+    .line 83
     new-instance v0, Ljava/lang/StringBuilder;
 
     const-string v1, "vsoFor: "

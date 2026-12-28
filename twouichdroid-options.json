@@ -1,9 +1,9 @@
 [
     {
         "meta": {
-            "created_at": "2026-12-27T16:32:26.383213500Z",
-            "source": "lurk-1.15.0.mpp",
-            "sha256": "d9386fb8e73f768fdce945d63d47defcb692934713f2b13548fddbb0c475baf3"
+            "created_at": "2026-12-28T13:19:35.256013600Z",
+            "source": "lurk-1.29.2.mpp",
+            "sha256": "a704d309b730d7bfc084f7d81df4b6f1567cdcde544977921ee57f83de0e74c4"
         },
         "patches": {
             "Watch without signing in": {
@@ -18,7 +18,7 @@
             "Block display ads": {
                 "enabled": true
             },
-            "Mute stitched ads": {
+            "Mute live ads": {
                 "enabled": true
             },
             "Playlist proxy": {
@@ -30,16 +30,19 @@
             "Disable analytics": {
                 "enabled": true
             },
-            "Change app name": {
+            "Rename app": {
                 "enabled": true,
                 "options": {
                     "appName": "TwouichDroid"
                 }
             },
+            "Hold backspace": {
+                "enabled": true
+            },
             "Third-party badges": {
                 "enabled": true
             },
-            "Anonymous chat": {
+            "Guest chat": {
                 "enabled": true
             },
             "Auto-claim channel points": {
@@ -51,25 +54,37 @@
             "Chat appearance": {
                 "enabled": true
             },
-            "Chat keywords": {
+            "Chat filters": {
                 "enabled": true
             },
             "Chat timestamps": {
                 "enabled": true
             },
-            "Compact chat": {
+            "Highlight first-time chatters": {
                 "enabled": true
             },
-            "Highlight first-time chatters": {
+            "Compact chat": {
                 "enabled": true
             },
             "Emote and badge info": {
                 "enabled": true
             },
+            "Hide shared chat label": {
+                "enabled": true
+            },
+            "Keep Drops banner": {
+                "enabled": true
+            },
+            "Reload chat history": {
+                "enabled": true
+            },
             "Show deleted messages": {
                 "enabled": true
             },
-            "Clip download": {
+            "Hide chat header and input": {
+                "enabled": true
+            },
+            "Download clips": {
                 "enabled": true
             },
             "Hide Clips": {
@@ -81,10 +96,16 @@
                     "packageName": "com.twouich.droid"
                 }
             },
-            "Block cookie notice": {
+            "Hide cookie notice": {
+                "enabled": true
+            },
+            "Show exact counts": {
                 "enabled": true
             },
             "Third-party emotes": {
+                "enabled": true
+            },
+            "Tabletop mode": {
                 "enabled": true
             },
             "Hide chat highlights": {
@@ -93,13 +114,19 @@
             "Hide Home sections": {
                 "enabled": true
             },
+            "Hide Home's tab row": {
+                "enabled": true
+            },
+            "No automatic feed refresh": {
+                "enabled": true
+            },
             "Lurk icon": {
                 "enabled": true
             },
             "Force ExoPlayer": {
                 "enabled": true
             },
-            "Navigation bar position": {
+            "Navigation bar": {
                 "enabled": true
             },
             "Tablet layout": {
@@ -108,10 +135,16 @@
             "Clean share links": {
                 "enabled": true
             },
+            "Hide streams": {
+                "enabled": true
+            },
+            "Hide content label": {
+                "enabled": true
+            },
             "Hide mature content warning": {
                 "enabled": true
             },
-            "Default startup tab": {
+            "Startup tab": {
                 "enabled": true
             },
             "Fix notifications": {
@@ -139,7 +172,19 @@
                     "nextVideo": true
                 }
             },
+            "Audio button in picture-in-picture": {
+                "enabled": true
+            },
             "Show video stats": {
+                "enabled": true
+            },
+            "Audio interruptions": {
+                "enabled": true
+            },
+            "Double tap to seek": {
+                "enabled": true
+            },
+            "Use the camera cutout area": {
                 "enabled": true
             },
             "Fill screen": {
@@ -151,10 +196,19 @@
             "Hide player buttons": {
                 "enabled": true
             },
+            "Hold for 2x speed": {
+                "enabled": true
+            },
             "Latency badge": {
                 "enabled": true
             },
-            "Normal latency": {
+            "Disable low latency": {
+                "enabled": true
+            },
+            "Default playback speed": {
+                "enabled": true
+            },
+            "Remember playback speed": {
                 "enabled": true
             },
             "Player gestures": {
@@ -166,16 +220,37 @@
             "Sleep timer": {
                 "enabled": true
             },
-            "Fix stuck start screen": {
+            "Fix web page errors": {
+                "enabled": true
+            },
+            "Stop raid redirects": {
+                "enabled": true
+            },
+            "Don't save searches": {
+                "enabled": true
+            },
+            "Google sign-in": {
+                "enabled": true
+            },
+            "Fix startup hangs": {
+                "enabled": true
+            },
+            "Compact stream info": {
+                "enabled": true
+            },
+            "Hide follow and notification buttons": {
                 "enabled": true
             },
             "Use native player": {
                 "enabled": true
             },
-            "AMOLED black": {
+            "Black theme": {
                 "enabled": true
             },
             "Hide Bits tipping": {
+                "enabled": true
+            },
+            "Block update prompts": {
                 "enabled": true
             },
             "Hide subscription upsells": {

@@ -22,7 +22,8 @@ import java.util.Map;
  * dans rso/vso exactement comme le fait pso.onLoad.
  *
  * Le source compile (TwitchVodUnlock.smali) est produit avec javac + d8 + baksmali ;
- * les classes obfusquees (hat, vso, rso, AccessTokenResponse) sont appelees par reflexion.
+ * les classes obfusquees (hdt, x3o/y3o, u3o, wro, AccessTokenResponse) sont appelees par reflexion.
+ * Cible Twitch 32.5.0 + Lurk 1.29.2 (pour 31.7.0 + Lurk 1.15.0 : hat.m, vso, rso, vgp).
  */
 public final class TwitchVodUnlock {
     private static final String TAG = "TwitchVodUnlock";
@@ -71,11 +72,11 @@ public final class TwitchVodUnlock {
             }
             String manifest = entry[0];
             String sourceUri = entry[1];
-            Object vgp = Class.forName("hat").getMethod("m", String.class).invoke(null, manifest);
-            Class<?> rsoClass = Class.forName("rso");
-            Object rso = rsoClass.getConstructor(String.class, Class.forName("vgp"), token.getClass(), String.class)
+            Object vgp = Class.forName("hdt").getMethod("x", String.class).invoke(null, manifest);
+            Class<?> rsoClass = Class.forName("u3o");
+            Object rso = rsoClass.getConstructor(String.class, Class.forName("wro"), token.getClass(), String.class)
                     .newInstance(sourceUri, vgp, token, manifest);
-            Object vso = Class.forName("vso").getConstructor(rsoClass).newInstance(rso);
+            Object vso = Class.forName("y3o").getConstructor(rsoClass).newInstance(rso);
             Log.d(TAG, "VOD debloque " + vid + " -> " + sourceUri);
             return vso;
         } catch (Throwable t) {
