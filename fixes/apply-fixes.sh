@@ -7,10 +7,14 @@
 #      t3o.b : pour un VOD reserve aux abonnes (usher 403 vod_manifest_restricted), construit un
 #      manifeste HLS CloudFront non signe a partir de GQL video(id:) et reprend la coroutine m94
 #      avec un y3o, comme s3o.onLoad (deblocage des VOD abonnes, equivalent VODHunter).
+#   3. classes2.dex + classes7.dex : TwouichUpdater (smali compile de fixes/TwouichUpdater.java,
+#      version remplacee par TWOUICH_VERSION) + hook dans TwitchApplication.onCreate : au
+#      demarrage, lit la derniere release GitHub et propose d'ouvrir la page de telechargement
+#      si une version plus recente existe.
 # Puis zipalign + signature v2 avec la meme cle (morphe.keystore).
 #
 # Usage : fixes/apply-fixes.sh <apk-morphe.apk> <apk-sortie.apk>
-#   JAVA, WORK, PYTHON surchargeables par l'environnement.
+#   JAVA, WORK, PYTHON, TWOUICH_VERSION (defaut 1.0.2) surchargeables par l'environnement.
 set -euo pipefail
 
 JAVA="${JAVA:-C:/Program Files/Zulu/zulu-21/bin/java.exe}"
@@ -21,6 +25,10 @@ IN_APK="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 OUT_DIR="$(cd "$(dirname "$2")" && pwd)"
 OUT_APK="$OUT_DIR/$(basename "$2")"
 WORK="${WORK:-${TMPDIR:-/tmp}/twouichdroid-32.5.0-build}"
+TWOUICH_VERSION="${TWOUICH_VERSION:-1.0.2}"
+case "$TWOUICH_VERSION" in
+  ''|*[!0-9.]*) echo "TWOUICH_VERSION invalide : $TWOUICH_VERSION"; exit 1 ;;
+esac
 TOOLS="$WORK/tools"
 FIX="$WORK/fix"
 # Meme cle que Morphe : celle de son dossier de travail si presente, sinon celle du dossier.
@@ -48,7 +56,7 @@ fi
 
 rm -rf "$FIX"
 mkdir -p "$FIX"
-unzip -q -j "$(winpath "$IN_APK")" classes2.dex -d "$FIX"
+unzip -q -j "$(winpath "$IN_APK")" classes2.dex classes7.dex -d "$FIX"
 
 # 1 + 2. classes2.dex (TwitchRNHost.ensureSoLoaderInitialized, t3o.b + TwitchVodUnlock)
 "$JAVA" -Xmx3g -jar "$(winpath "$BAKSMALI")" d "$(winpath "$FIX/classes2.dex")" -o "$(winpath "$FIX/smali2")"
@@ -56,11 +64,20 @@ unzip -q -j "$(winpath "$IN_APK")" classes2.dex -d "$FIX"
 cp "$HERE/TwitchRNHost.smali" "$FIX/smali2/tv/twitch/android/feature/discovery/feed/rn/runtime/TwitchRNHost.smali"
 mkdir -p "$FIX/smali2/io/github/jordanwoodson/extension/shared/twitch"
 cp "$HERE/TwitchVodUnlock.smali" "$FIX/smali2/io/github/jordanwoodson/extension/shared/twitch/TwitchVodUnlock.smali"
+# 3. TwouichUpdater (version installee injectee dans le smali) dans classes2.dex
+sed "s/__TWOUICH_VERSION__/$TWOUICH_VERSION/g" "$HERE/TwouichUpdater.smali" \
+  > "$FIX/smali2/io/github/jordanwoodson/extension/shared/twitch/TwouichUpdater.smali"
 "$JAVA" -Xmx3g -jar "$(winpath "$SMALI")" a "$(winpath "$FIX/smali2")" -o "$(winpath "$FIX/classes2_new.dex")"
 
-# 3. APK, alignement, signature v2 (comme le build Morphe d'origine : ni v1 ni v3)
+# 3. classes7.dex : hook TwouichUpdater.init dans TwitchApplication.onCreate
+"$JAVA" -Xmx3g -jar "$(winpath "$BAKSMALI")" d "$(winpath "$FIX/classes7.dex")" -o "$(winpath "$FIX/smali7")"
+"$PYTHON" "$(winpath "$HERE/patch_twitchapplication.py")" "$(winpath "$FIX/smali7/tv/twitch/android/app/consumer/TwitchApplication.smali")"
+"$JAVA" -Xmx3g -jar "$(winpath "$SMALI")" a "$(winpath "$FIX/smali7")" -o "$(winpath "$FIX/classes7_new.dex")"
+
+# 4. APK, alignement, signature v2 (comme le build Morphe d'origine : ni v1 ni v3)
 "$PYTHON" "$(winpath "$HERE/rebuild_apk.py")" "$(winpath "$IN_APK")" "$(winpath "$FIX/unsigned.apk")" \
-  "classes2.dex=$(winpath "$FIX/classes2_new.dex")"
+  "classes2.dex=$(winpath "$FIX/classes2_new.dex")" \
+  "classes7.dex=$(winpath "$FIX/classes7_new.dex")"
 "$ZIPALIGN" -p -f 4 "$(winpath "$FIX/unsigned.apk")" "$(winpath "$FIX/aligned.apk")"
 "$JAVA" -cp "$(winpath "$APKSIGNER_JAR")" com.android.apksigner.ApkSignerTool sign \
   --ks "$(winpath "$KEYSTORE")" --ks-pass pass:Morphe --key-pass pass:Morphe --ks-key-alias morphe \

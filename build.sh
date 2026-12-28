@@ -4,7 +4,8 @@
 # « Clone app » : nom affiché TwouichDroid, package com.twouich.droid ; « Avoid stitched ads » désactivé) et
 # twitch-patched 1.6.0-dev.3-lurk.2 (fork KillaKev, patch « Block stream ads » seul : remplace les pré-rolls et
 # mid-rolls par un flux Twitch direct ; garde Lurk « Mute live ads » en secours), puis corrigé par fixes/apply-fixes.sh
-# (2 correctifs dex : chargement de libreactnative.so et deblocage des VOD abonnes TwitchVodUnlock ; voir README).
+# (correctifs dex : chargement de libreactnative.so, deblocage des VOD abonnes TwitchVodUnlock et
+# verification de mise a jour au demarrage TwouichUpdater ; voir README).
 #
 # Usage : BASE_APK=/chemin/vers/twitch-32.5.0.apk ./build.sh
 #   BASE_APK  APK Twitch 32.5.0 d'origine (arm64-v8a, versionCode 3205006) ; ex. bundle APKMirror
@@ -12,6 +13,8 @@
 #   OUT_APK   APK de sortie (défaut : twouichdroid-1.0.2.apk dans ce dossier).
 #   WORK      dossier de travail (défaut : $TMPDIR/twouichdroid-32.5.0-build).
 #   OPTIONS   fichier d'options Morphe (défaut : twouichdroid-options.json dans ce dossier).
+#   TWOUICH_VERSION  version de TwouichDroid integree au controle de mise a jour
+#             (defaut : 1.0.2) ; a incrementer a chaque nouvelle release.
 # Patches activés et options (nom affiché, nom de package) : twouichdroid-options.json (--options-file de Morphe).
 set -euo pipefail
 
@@ -49,5 +52,5 @@ if [ ! -f "$MORPHE_JAR" ]; then curl -L --fail -o "$MORPHE_JAR" "$MORPHE_URL"; f
   -o "$(winpath "$WORK/morphe-patched.apk")" \
   "$(winpath "$BASE_APK")"
 
-# Correctifs dex (TwitchRNHost SoLoader, TwitchVodUnlock VOD abonnes) + zipalign + signature v2 (meme cle).
-JAVA="$JAVA" WORK="$WORK" bash "$HERE/fixes/apply-fixes.sh" "$WORK/morphe-patched.apk" "$OUT_APK"
+# Correctifs dex (TwitchRNHost SoLoader, TwitchVodUnlock VOD abonnes, TwouichUpdater) + zipalign + signature v2 (meme cle).
+JAVA="$JAVA" WORK="$WORK" TWOUICH_VERSION="${TWOUICH_VERSION:-1.0.2}" bash "$HERE/fixes/apply-fixes.sh" "$WORK/morphe-patched.apk" "$OUT_APK"
