@@ -1,7 +1,7 @@
 [
     {
         "meta": {
-            "created_at": "2026-12-28T13:19:35.256013600Z",
+            "created_at": "2026-12-28T13:41:02.676280800Z",
             "source": "lurk-1.29.2.mpp",
             "sha256": "a704d309b730d7bfc084f7d81df4b6f1567cdcde544977921ee57f83de0e74c4"
         },
@@ -10,7 +10,7 @@
                 "enabled": true
             },
             "Avoid stitched ads": {
-                "enabled": true
+                "enabled": false
             },
             "Block client ads": {
                 "enabled": true
@@ -60,10 +60,10 @@
             "Chat timestamps": {
                 "enabled": true
             },
-            "Highlight first-time chatters": {
+            "Compact chat": {
                 "enabled": true
             },
-            "Compact chat": {
+            "Highlight first-time chatters": {
                 "enabled": true
             },
             "Emote and badge info": {
@@ -184,10 +184,10 @@
             "Double tap to seek": {
                 "enabled": true
             },
-            "Use the camera cutout area": {
+            "Fill screen": {
                 "enabled": true
             },
-            "Fill screen": {
+            "Use the camera cutout area": {
                 "enabled": true
             },
             "Force landscape": {
@@ -205,10 +205,10 @@
             "Disable low latency": {
                 "enabled": true
             },
-            "Default playback speed": {
+            "Remember playback speed": {
                 "enabled": true
             },
-            "Remember playback speed": {
+            "Default playback speed": {
                 "enabled": true
             },
             "Player gestures": {
@@ -258,6 +258,61 @@
             },
             "VOD chapters": {
                 "enabled": true
+            }
+        }
+    },
+    {
+        "meta": {
+            "created_at": "2026-12-28T13:41:02.676280800Z",
+            "updated_at": "2026-12-28T13:41:02.685255Z",
+            "source": "twitch-patched-1.6.0-dev.3-lurk.2.mpp",
+            "sha256": "b1e227456364adc88378715d91dacf07613d3327ecb3a0fdc7b9b18f4a60197a"
+        },
+        "patches": {
+            "Block client-requested ads": {
+                "enabled": false
+            },
+            "Hide feed and display ads": {
+                "enabled": false
+            },
+            "Block stream ads": {
+                "enabled": true,
+                "options": {
+                    "backupProxy": ""
+                }
+            },
+            "7TV, FFZ, Chatterino and DankChat badges": {
+                "enabled": false
+            },
+            "Auto-claim bonus channel points": {
+                "enabled": false
+            },
+            "Show deleted messages": {
+                "enabled": false
+            },
+            "Inspect Twitch APK": {
+                "enabled": false
+            },
+            "Playback diagnostics": {
+                "enabled": false
+            },
+            "Favorite emotes": {
+                "enabled": false
+            },
+            "BTTV, FFZ and 7TV emotes": {
+                "enabled": false
+            },
+            "Hide subscription discount banners": {
+                "enabled": false
+            },
+            "Hide Turbo promotions": {
+                "enabled": false
+            },
+            "Reload stream": {
+                "enabled": false
+            },
+            "UI settings": {
+                "enabled": false
             }
         }
     }

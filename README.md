@@ -1,24 +1,25 @@
 # TwouichDroid 32.5.0
 
-Twitch 32.5.0 patché avec Lurk 1.29.2 (Morphe) + correctifs dex. APK re-signé, package `com.twouich.droid`.
+Twitch 32.5.0 patché avec Lurk 1.29.2 et twitch-patched 1.6.0-dev.3-lurk.2 (Morphe) + correctifs dex. APK re-signé, package `com.twouich.droid`.
 
 > **English version** : [README.en.md](README.en.md)
 
 ## Télécharger
 
-- APK : `twouichdroid-1.0.1.apk` (177 437 846 o)
-- SHA-256 : `dd80d9e4826d25272180c7d424cc1dd2634555d1d8b0ec2f52ab0750bdee4b85`
-- Release : [v1.0.1](../../releases/tag/v1.0.1)
+- APK : `twouichdroid-1.0.2.apk` (177 577 245 o)
+- SHA-256 : `d24a0b11b8089200fdb9cf24d023f98c1d7b8aab23dd7ea2629b0cf8b6edfa22`
+- Release : [v1.0.2](../../releases/tag/v1.0.2)
 
 ## Installation
 
 ```bash
-adb install -r twouichdroid-1.0.1.apk
+adb install -r twouichdroid-1.0.2.apk
 ```
 
 ## Fonctionnalités
 
-- Bloque les pubs (client, display, stitchées) ; Mute live ads couvre aussi les pubs pendant les coupures
+- Bloque les pré-rolls et mid-rolls : `Block stream ads` remplace les coupures pub par un flux Twitch direct ; `Mute live ads` en secours
+- Bloque les pubs client et display
 - Débloque les VOD et highlights réservés aux abonnés
 - Émotes tierces (7TV, BTTV, FFZ)
 - Chat invité (lecture seule), auto-claim Drops/channel points
@@ -31,9 +32,11 @@ BASE_APK=/chemin/twitch-32.5.0.apk ./build.sh
 ```
 
 APK d'origine Twitch 32.5.0 requis (versionCode 3205006, arm64).
+Options : Lurk 1.29.2 avec `Avoid stitched ads` désactivé ; twitch-patched avec seul `Block stream ads` activé, sans proxy de secours.
 
 ## Crédits
 
 - Patches Lurk : `jordanwoodson/lurk-morphe-patches` (GPLv3)
+- Patch `Block stream ads` : `twitch-patched` (fork KillaKev, GPLv3)
 - Morphe Desktop 2.9.0
 - Correctifs dex : `fixes/`
